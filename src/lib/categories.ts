@@ -110,7 +110,7 @@ const COPY: Record<string, CategoryCopy> = {
   "Kamen Rider": {
     label: "Blokees Kamen Rider",
     intro:
-      "Blokees Kamen Rider adalah koleksi berlisensi resmi Ishimori Production dan Toei untuk serial tokusatsu Kamen Rider. Lini Kamen Rider Blokees resminya hanya dirilis di China. Di ITGabut Toys ada Hero Order, token relief 3D edisi ulang tahun ke 55 Kamen Rider dengan Zi-O, Decade, Geats, dan Saber.",
+      "Blokees Kamen Rider adalah koleksi berlisensi resmi Ishimori Production dan Toei untuk serial tokusatsu Kamen Rider, dan resminya hanya dirilis di China. Lineup-nya mulai dari blind box Kamen Rider GVS02 (Galaxy Version S 02) dengan Kuuga, Ohma Zi-O, Zi-O, Saber, dan ZEZTZ, Legend Edition Knight dan Kabuto, set Classic Version S 02 Kabuto dengan Kabuto Extender, sampai Hero Order, token relief 3D edisi 55th Anniversary.",
     posts: /kamen\s?rider/i,
   },
   "Honor of Kings": {
