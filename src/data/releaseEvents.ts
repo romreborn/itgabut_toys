@@ -267,6 +267,15 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-transformers-galaxy-version-12-optimus-megatron-idw",
   },
   {
+    id: "naruto-cc-wave5-anbu",
+    date: "2026-11-30",
+    title: "Naruto Champion Class Wave 5: Kakashi ANBU dan Itachi ANBU",
+    kind: "rilis",
+    confirmed: true,
+    note: "Dua model kit satuan versi ANBU dengan topeng yang bisa dilepas, 99 yuan per figure di China.",
+    postSlug: "blokees-naruto-champion-class-kakashi-itachi-anbu",
+  },
+  {
     id: "disney-princess-daadoos-art-01",
     date: "2026-11-30",
     title: "Disney Princess daadoos Art 01 Sweet Fairytale Dream",
