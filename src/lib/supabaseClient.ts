@@ -15,16 +15,19 @@ if (!url || !anonKey) {
  * RLS policies grant to the `anon`/`authenticated` roles (read-only access
  * to active products and published blog posts; nothing else).
  *
- * `next: { revalidate: 60 }` pins every request to the same 60s window as
+ * `next: { revalidate: 86400 }` pins every request to the same 1-day window as
  * each route's own `export const revalidate`, set explicitly rather than
  * relying on Next.js to infer it ambiently through a third-party client —
  * that inference has proven unreliable in practice, letting a build bake
  * in a Data Cache entry from a much older deploy (Next's Data Cache can
  * persist *across* deployments independently of a page's revalidate).
+ * Content edits refresh immediately via revalidatePath (admin actions and
+ * /api/revalidate), so the long window only applies to untouched pages.
+ * A 60s value here overrode the routes' 1-day revalidate and kept ISR writes high.
  */
 export const supabase = createClient(url, anonKey, {
   auth: { persistSession: false },
   global: {
-    fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60 } }),
+    fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 86400 } }),
   },
 });
