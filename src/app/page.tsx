@@ -67,8 +67,8 @@ export default async function HomePage() {
         </div>
       </section>
       <UpcomingReleases products={products} />
-      <PriceGuideSection lines={lines} range={range} />
       <BlogTeaser posts={posts.slice(0, 3)} />
+      <PriceGuideSection lines={lines} range={range} />
       <LocationSection />
       <ReviewSection />
       <AboutSection />
