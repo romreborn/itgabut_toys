@@ -318,6 +318,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "bocoran-miku-blokees-wfs2026",
   },
   {
+    id: "ultraman-hero-epoch-60th",
+    date: "2026-12-09",
+    title: "Ultraman Hero Epoch 60th Anniversary Special",
+    kind: "rilis",
+    confirmed: true,
+    note: "Rilis China, 39 RMB. Token relief 3D Tiga, Dyna, Zero, Geed, Orb, dan Belial.",
+    productSlugs: [],
+    postSlug: "blokees-hero-epoch-ultraman-60th-anniversary-tiga-dyna",
+  },
+  {
     id: "transformers-ae08",
     date: "2026-12-14",
     title: "Transformers Action Edition 08 Autobot Megatron (Comic Version)",
