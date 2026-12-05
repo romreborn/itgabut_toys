@@ -308,6 +308,17 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
 
   // Desember 2026
   {
+    id: "ultraman-le-evil-tiga-preorder",
+    date: "2026-12-07",
+    endDate: "2026-12-10",
+    title: "Pre-order Ultraman Legend Edition Evil Tiga",
+    kind: "event",
+    confirmed: true,
+    note: "Pre-order dibuka di China, harga 199 RMB. Bonus pre-order China tidak tersedia di Indonesia.",
+    productSlugs: [],
+    postSlug: "blokees-ultraman-legend-edition-evil-tiga-pre-order",
+  },
+  {
     id: "miku-mojipod-02",
     date: "2026-12-09",
     title: "Hatsune Miku MOJIPOD 02 Retro Disco Night",
