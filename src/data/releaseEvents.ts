@@ -319,6 +319,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-ultraman-legend-edition-evil-tiga-pre-order",
   },
   {
+    id: "terraventure-tc-wave-2",
+    date: "2026-12-08",
+    title: "Jurassic World Terraventure TC03 Indominus Rex dan TC04 Carnotaurus",
+    kind: "rilis",
+    confirmed: true,
+    note: "Rilis China, 99 RMB per box. Jadwal masuk Indonesia belum pasti.",
+    productSlugs: ["jurassic-world-terraventure-tc03-indominus-rex", "jurassic-world-terraventure-tc04-carnotaurus"],
+    postSlug: "blokees-terraventure-tc-wave-2-tc03-indominus-rex-tc04-carnotaurus",
+  },
+  {
     id: "miku-mojipod-02",
     date: "2026-12-09",
     title: "Hatsune Miku MOJIPOD 02 Retro Disco Night",
