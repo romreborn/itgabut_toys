@@ -258,7 +258,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
   },
   {
     id: "transformers-gv12",
-    date: "2026-11-27",
+    date: "2026-12-11",
     title: "Transformers Galaxy Version 12",
     kind: "rilis",
     confirmed: true,
