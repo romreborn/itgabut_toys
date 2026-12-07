@@ -349,6 +349,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-hero-epoch-ultraman-60th-anniversary-tiga-dyna",
   },
   {
+    id: "marvel-cc-thor-doomsday",
+    date: "2026-12-13",
+    title: "Marvel Champion Class Thor (Avengers: Doomsday)",
+    kind: "rilis",
+    confirmed: true,
+    note: "Model kit 119 part, 15,6 cm, kapak Stormbreaker. Harga China 99 RMB.",
+    productSlugs: ["marvel-champion-class-thor-avengers-doomsday"],
+    postSlug: "blokees-marvel-champion-class-thor-avengers-doomsday",
+  },
+  {
     id: "transformers-ae08",
     date: "2026-12-14",
     title: "Transformers Action Edition 08 Autobot Megatron (Comic Version)",
