@@ -369,6 +369,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-transformers-action-edition-08-autobot-megatron-comic",
   },
   {
+    id: "ultraman-gvs05",
+    date: "2026-12-16",
+    title: "Ultraman Galaxy Version S 05",
+    kind: "rilis",
+    confirmed: true,
+    note: "Debut Glitter Trigger Eternity, Trigger Dark, dan Trigger Stone Statue. Harga China 39 RMB.",
+    productSlugs: [],
+    postSlug: "blokees-ultraman-galaxy-version-s05-gvs05-trigger",
+  },
+  {
     id: "wheels-batman-e04",
     date: "2026-12-18",
     title: "Blokees Wheels Batman E04",
