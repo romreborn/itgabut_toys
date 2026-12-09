@@ -26,7 +26,7 @@ const COPY: Record<string, CategoryCopy> = {
   Transformers: {
     label: "Blokees Transformers",
     intro:
-      "Blokees Transformers adalah figure rakit berlisensi resmi Hasbro, dari Optimus Prime, Megatron, dan Bumblebee sampai Dinobot. Pilihannya mulai dari blind box Defender Version (Galaxy Shining, sekitar 5,5 cm), Galaxy Version, dan Shining Version, sampai Champion Class dan Action Edition yang dijual satuan.",
+      "Blokees Transformers adalah figure rakit berlisensi resmi Hasbro, dari Optimus Prime, Megatron, dan Bumblebee sampai Dinobot. Pilihannya mulai dari blind box Defender Version (Galaxy Shining, sekitar 5,5 cm), Galaxy Version, dan Shining Version, sampai Champion Class dan Action Edition yang dijual satuan. Champion Class atau Classic Class berukuran sekitar 13 sampai 15 cm, sedangkan Action Edition sekitar 20 cm dan sebagian dilengkapi lampu. Seri terbaru di katalog antara lain Galaxy Version 12 dengan Optimus Prime dan Megatron versi komik IDW, Action Edition 08 Autobot Megatron Comic Version, dan set tahunan X-Yearly Book Version 2027 berisi 6 Optimus Prime clear color.",
     posts: /transformers/i,
   },
   Marvel: {
@@ -44,7 +44,7 @@ const COPY: Record<string, CategoryCopy> = {
   Pokemon: {
     label: "Blokees Pokemon",
     intro:
-      "Blokees Pokemon menghadirkan Pokemon seperti Pikachu, Eevee, Charmander, Bulbasaur, Squirtle, dan Charizard dalam bentuk figure rakit. Ada Classic Edition ukuran S dan L, serta Fantastics Series seperti Machamp dan Nidoking.",
+      "Blokees Pokemon menghadirkan Pokemon seperti Pikachu, Eevee, Charmander, Bulbasaur, Squirtle, dan Charizard dalam bentuk figure rakit. Ada Classic Edition ukuran S dan L, serta Fantastics Series seperti Machamp dan Nidoking. Classic Edition S berisi Pokemon kecil yang dijual satuan atau per PDQ isi 6 Pokemon berbeda, misalnya CV-S 03 Fever Attack dengan Piplup, Fuecoco, Quaxly, Corphish, Galarian Farfetch'd, dan Machop. Classic Edition L berisi Pokemon yang lebih besar seperti Charizard, Lucario, Snorlax, dan Greninja. Semuanya berlisensi resmi The Pokemon Company.",
     posts: /pok[eé]mon/i,
   },
   "Saint Seiya": {
@@ -68,7 +68,7 @@ const COPY: Record<string, CategoryCopy> = {
   "Blokees Wheels": {
     label: "Blokees Wheels",
     intro:
-      "Blokees Wheels adalah lini mobil rakit Blokees dengan tema Transformers, Ultraman, Batman, dan Wheelsland. Ada blind box seri C dan E, serta seri CT berisi satu karakter seperti Optimus Prime dan Motormaster.",
+      "Blokees Wheels adalah lini mobil rakit Blokees dengan tema Transformers, Ultraman, Batman, dan Wheelsland. Ada blind box seri C dan E, serta seri CT berisi satu karakter seperti Optimus Prime dan Motormaster. Semua kendaraannya berskala 1:64. Wheels Batman E01 sampai E04 berisi Batmobile dari film, serial, dan komik, termasuk Batmobile 1966 dan 1954 di E04. Wheels Ultraman berisi mobil dan pesawat tim pertahanan bumi, seperti GUYS Gun Phoenix dari Ultraman Mebius di C05. Wheelsland adalah tema mobil modifikasi original Blokees.",
     posts: /wheels/i,
   },
   Evangelion: {
@@ -80,7 +80,7 @@ const COPY: Record<string, CategoryCopy> = {
   "Hatsune Miku": {
     label: "Blokees Hatsune Miku",
     intro:
-      "Blokees Hatsune Miku berisi Miku dalam berbagai tema, dari Sakura Miku dan Miku With You sampai festival musik. Ada Fantastics Edition, DaaLaMode, MOJIPOD, dan blind box.",
+      "Blokees Hatsune Miku berisi Miku dalam berbagai tema, dari Sakura Miku dan Miku With You sampai festival musik. Ada Fantastics Edition, DaaLaMode, MOJIPOD, dan blind box. MOJIPOD berisi figure Miku sekitar 5 cm di dalam pod bening yang bisa digantung di tas, dengan seri terbaru MOJIPOD Disco Party (Retro Disco Night) berisi 6 desain dan secret Disco Lead. Fantastics Edition adalah figure rakit yang lebih besar, seperti Miku With You 2026. Lisensi resmi Crypton Future Media.",
     posts: /miku/i,
   },
   Minions: {
@@ -98,13 +98,13 @@ const COPY: Record<string, CategoryCopy> = {
   Naruto: {
     label: "Blokees Naruto",
     intro:
-      "Blokees Naruto berisi Naruto Uzumaki, Sasuke Uchiha, Minato Namikaze, Madara Uchiha, sampai Kurama dalam bentuk figure rakit. Ada Champion Class satuan, Action Edition Kurama, dan blind box Galaxy Version.",
+      "Blokees Naruto berisi Naruto Uzumaki, Sasuke Uchiha, Minato Namikaze, Madara Uchiha, sampai Kurama dalam bentuk figure rakit. Ada Champion Class satuan, Action Edition Kurama, dan blind box Galaxy Version. Champion Class Naruto Shippuden antara lain CC06 Kakashi Hatake dan CC07 Sakura Haruno, dan Champion Class Wave 5 menghadirkan Kakashi dan Itachi versi ANBU. Blind box Galaxy Version berisi 9 ninja per box, seperti GV02 The Place The Leaves Dance dan GV05 The Heroes of the Leaf Village. Lisensi resmi Pierrot.",
     posts: /naruto/i,
   },
   "Jurassic World": {
     label: "Blokees Jurassic World Terraventure",
     intro:
-      "Blokees Jurassic World Terraventure berisi dinosaurus dari Jurassic Park dan Jurassic World. Ada blind box TS berisi dinosaurus kecil, serta diorama TC seperti TC01 T-Rex dan TC02 Triceratops yang dijual satuan.",
+      "Blokees Jurassic World Terraventure berisi dinosaurus dari Jurassic Park dan Jurassic World. Ada blind box TS berisi dinosaurus kecil, serta diorama TC seperti TC01 T-Rex dan TC02 Triceratops yang dijual satuan. TC Wave 2 berisi TC03 Indominus Rex dan TC04 Carnotaurus dari era Jurassic World, dan TL01 Tyrannosaurus Rex adalah versi besarnya. Blind box TS rilis berseri, terbaru TS05 dengan Carnotaurus, Baryonyx, dan Quetzalcoatlus. Lisensi resmi Universal dan Amblin Entertainment.",
     posts: /terraventure|jurassic/i,
   },
   "Kamen Rider": {
