@@ -369,6 +369,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-transformers-action-edition-08-autobot-megatron-comic",
   },
   {
+    id: "wheels-batman-e04",
+    date: "2026-12-18",
+    title: "Blokees Wheels Batman E04",
+    kind: "rilis",
+    confirmed: true,
+    note: "Batmobile 1966 dan Batmobile 1954 Detective Comics, skala 1:64. Harga China 39 RMB.",
+    productSlugs: ["blokees-wheels-batman-e04"],
+    postSlug: "blokees-wheels-batman-e04-batmobile-1966-1954",
+  },
+  {
     id: "star-wars-cc11-cc12",
     date: "2026-12-21",
     title: "Star Wars Champion Class 11 Darth Maul dan 12 General Grievous",
