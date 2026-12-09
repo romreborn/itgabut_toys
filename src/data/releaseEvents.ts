@@ -364,9 +364,9 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     title: "Transformers Action Edition 08 Autobot Megatron (Comic Version)",
     kind: "rilis",
     confirmed: true,
-    note: "Rilis global. Megatron versi komik IDW dengan logo Autobot.",
+    note: "Rilis global. Megatron versi komik IDW dengan logo Autobot. Pre-order China 11 Desember, 199 RMB.",
     productSlugs: ["transformers-action-edition-08-autobot-megatron-comic"],
-    postSlug: "bocoran-dc-capcom-transformers-blokees-wfs2026",
+    postSlug: "blokees-transformers-action-edition-08-autobot-megatron-comic",
   },
   {
     id: "star-wars-cc11-cc12",
