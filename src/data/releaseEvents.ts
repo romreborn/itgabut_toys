@@ -375,7 +375,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     kind: "rilis",
     confirmed: true,
     note: "Debut Glitter Trigger Eternity, Trigger Dark, dan Trigger Stone Statue. Harga China 39 RMB.",
-    productSlugs: [],
+    productSlugs: ["ultraman-galaxy-version-s-05"],
     postSlug: "blokees-ultraman-galaxy-version-s05-gvs05-trigger",
   },
   {
