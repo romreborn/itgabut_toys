@@ -257,6 +257,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-kamen-rider-kabuto-classic-version-s02-kabuto-extender",
   },
   {
+    id: "tokyo-comic-con-2026",
+    date: "2026-12-11",
+    title: "Tokyo Comic Con 2026 (TCC26)",
+    kind: "event",
+    confirmed: true,
+    note: "Preview Blokees: Terraventure TLM01 Spinosaurus Skeleton, Champion Class The Thing dan Boba Fett, CC Lite 04, Star Wars Clone Wars, Harry Potter, dan Wheels.",
+    productSlugs: ["marvel-champion-class-thor-avengers-doomsday", "blokees-wheels-batman-e04"],
+    postSlug: "blokees-tokyo-comic-con-2026-tcc26",
+  },
+  {
     id: "transformers-gv12",
     date: "2026-12-11",
     title: "Transformers Galaxy Version 12",
