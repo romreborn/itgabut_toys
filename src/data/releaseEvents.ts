@@ -379,6 +379,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-transformers-action-edition-08-autobot-megatron-comic",
   },
   {
+    id: "naruto-le02-susanoo-preorder",
+    date: "2026-12-15",
+    title: "Pre-order Naruto Legend Edition 02 Susano'o",
+    kind: "event",
+    confirmed: true,
+    note: "Pre-order dibuka di China pukul 10.00, harga 249 RMB.",
+    productSlugs: [],
+    postSlug: "blokees-naruto-legend-edition-02-susanoo",
+  },
+  {
     id: "ultraman-gvs05",
     date: "2026-12-16",
     title: "Ultraman Galaxy Version S 05",
