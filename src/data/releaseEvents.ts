@@ -385,7 +385,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     kind: "event",
     confirmed: true,
     note: "Pre-order dibuka di China pukul 10.00, harga 249 RMB.",
-    productSlugs: [],
+    productSlugs: ["naruto-shippuden-legend-edition-02-susanoo"],
     postSlug: "blokees-naruto-legend-edition-02-susanoo",
   },
   {
