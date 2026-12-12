@@ -269,7 +269,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
   {
     id: "transformers-gv12",
     date: "2026-12-11",
-    title: "Transformers Galaxy Version 12",
+    title: "Transformers Galaxy Version 12 The King's Presence",
     kind: "rilis",
     confirmed: true,
     note: "Blind box dengan debut Optimus Prime dan Megatron versi komik IDW, 1 set isi 9.",
