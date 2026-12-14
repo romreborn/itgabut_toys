@@ -389,6 +389,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-naruto-legend-edition-02-susanoo",
   },
   {
+    id: "wheels-ultraman-c05",
+    date: "2026-12-15",
+    title: "Blokees Wheels Ultraman C05",
+    kind: "rilis",
+    confirmed: true,
+    note: "Pesawat GUYS Gun Phoenix dari Ultraman Mebius, Mebius Phoenix Brave, Eleking, dan Empower Aliens. Harga China 19,9 RMB.",
+    productSlugs: [],
+    postSlug: "blokees-wheels-ultraman-c05-guys-mebius-gun-phoenix",
+  },
+  {
     id: "ultraman-gvs05",
     date: "2026-12-16",
     title: "Ultraman Galaxy Version S 05",
