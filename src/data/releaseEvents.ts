@@ -399,6 +399,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-wheels-ultraman-c05-guys-mebius-gun-phoenix",
   },
   {
+    id: "terraventure-tlm01-preorder",
+    date: "2026-12-17",
+    title: "Pre-order Terraventure TLM01 Spinosaurus Skeleton",
+    kind: "event",
+    confirmed: true,
+    note: "Pre-order dibuka di China pukul 10.00, harga 199 RMB, skala 1/35.",
+    productSlugs: ["jurassic-world-terraventure-tlm01-spinosaurus-skeleton"],
+    postSlug: "blokees-terraventure-tlm01-spinosaurus-skeleton",
+  },
+  {
     id: "ultraman-gvs05",
     date: "2026-12-16",
     title: "Ultraman Galaxy Version S 05",
