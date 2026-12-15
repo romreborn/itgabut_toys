@@ -394,8 +394,8 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     title: "Blokees Wheels Ultraman C05",
     kind: "rilis",
     confirmed: true,
-    note: "Pesawat GUYS Gun Phoenix dari Ultraman Mebius, Mebius Phoenix Brave, Eleking, dan Empower Aliens. Harga China 19,9 RMB.",
-    productSlugs: [],
+    note: "16 kendaraan bertema Ultraman Mebius: pesawat GUYS Gun Phoenix, Mebius, Hikari, dan super secret titanium. Harga China 19,9 RMB.",
+    productSlugs: ["blokees-wheels-ultraman-c05"],
     postSlug: "blokees-wheels-ultraman-c05-guys-mebius-gun-phoenix",
   },
   {
