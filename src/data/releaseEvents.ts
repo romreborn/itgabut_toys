@@ -429,6 +429,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-wheels-batman-e04-batmobile-1966-1954",
   },
   {
+    id: "kamen-rider-warrior-version-08",
+    date: "2026-12-23",
+    title: "Blokees Kamen Rider Warrior Version 08",
+    kind: "rilis",
+    confirmed: true,
+    note: "Blind box chibi Ex-Aid, Brave, Genm, Build Hazard, Cross-Z, Grease, plus armor Taddle Fantasy dan Drago Knight Hunter Z. Harga China 19,9 RMB.",
+    productSlugs: [],
+    postSlug: "blokees-kamen-rider-warrior-version-08-build-ex-aid",
+  },
+  {
     id: "star-wars-cc11-cc12",
     date: "2026-12-21",
     title: "Star Wars Champion Class 11 Darth Maul dan 12 General Grievous",
