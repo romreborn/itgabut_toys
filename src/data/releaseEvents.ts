@@ -446,7 +446,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     confirmed: true,
     note: "Rilis global. Dua Champion Class satuan dari era prekuel Star Wars.",
     productSlugs: ["star-wars-champion-class-11-darth-maul", "star-wars-champion-class-12-general-grievous"],
-    postSlug: "bocoran-star-wars-blokees-wfs2026",
+    postSlug: "blokees-star-wars-champion-class-11-darth-maul",
   },
   {
     id: "megaman-gv01",
