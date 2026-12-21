@@ -55,7 +55,7 @@ export default async function CatalogIndexPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
         {cats.map((c) => {
           const cover = c.products.find((p) => p.imageUrl);
-          const min = Math.min(...c.products.map((p) => salePrice(p.price)));
+          const min = Math.min(...c.products.map((p) => salePrice(p.price, p.promo)));
           return (
             <Link key={c.slug} href={`/katalog/${c.slug}`} className="card" style={{ display: "flex", flexDirection: "column", overflow: "hidden", color: "var(--ink)" }}>
               <div style={{ aspectRatio: "4/3", borderBottom: "2px solid var(--ink)" }}>

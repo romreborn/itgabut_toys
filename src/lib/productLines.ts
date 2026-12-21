@@ -43,7 +43,7 @@ export function summarizeLines(products: Product[]): LineSummary[] {
     .filter((name) => by.has(name))
     .map((name) => {
       const list = by.get(name)!;
-      const prices = list.map((p) => salePrice(p.price));
+      const prices = list.map((p) => salePrice(p.price, p.promo));
       const blind = list.filter((p) => p.type === "Blind Box").length;
       return {
         name,

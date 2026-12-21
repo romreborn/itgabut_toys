@@ -74,7 +74,7 @@ async function ProductsBlock({ label, productSlugs }: { label: string; productSl
             <span style={{ flex: "0 0 auto", textAlign: "right", whiteSpace: "nowrap" }}>
               <s style={{ display: "block", fontSize: 11.5, fontWeight: 600, color: "var(--muted-3)" }}>{rupiah(p.price)}</s>
               <span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 800, color: "var(--orange-dark)" }}>
-                {rupiah(salePrice(p.price))}
+                {rupiah(salePrice(p.price, p.promo))}
               </span>
             </span>
           </Link>

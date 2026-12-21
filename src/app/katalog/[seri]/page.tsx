@@ -5,7 +5,7 @@ import { getAllProducts } from "@/lib/products";
 import { getAllPosts } from "@/lib/posts";
 import { categoryIntro, categoryPostMatcher, groupByCategory, type Category } from "@/lib/categories";
 import { summarizeLines } from "@/lib/productLines";
-import { rupiah, salePrice, DISCOUNT_RATE } from "@/lib/format";
+import { rupiah, salePrice, discountPhrase } from "@/lib/format";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/constants";
 import { fitTitle } from "@/lib/seo";
 import CategoryGrid from "@/components/CategoryGrid";
@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 }
 
 function facts(cat: Category) {
-  const prices = cat.products.map((p) => salePrice(p.price));
+  const prices = cat.products.map((p) => salePrice(p.price, p.promo));
   return {
     n: cat.products.length,
     ready: cat.products.filter((p) => p.avail === "ready").length,
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ seri: str
     { text: cat.label, brand: false },
   ]);
   const description = clip(
-    `${f.n} produk ${cat.label} di ITGabut Toys, harga ${rupiah(f.min)} sampai ${rupiah(f.max)} setelah diskon ${Math.round(DISCOUNT_RATE * 100)}%. Ambil di Citra Raya, COD, atau kirim ke seluruh Indonesia.`,
+    `${f.n} produk ${cat.label} di ITGabut Toys, harga ${rupiah(f.min)} sampai ${rupiah(f.max)} setelah ${discountPhrase(cat.products)}. Ambil di Citra Raya, COD, atau kirim ke seluruh Indonesia.`,
     158
   );
   const image = absoluteImage(cat.products.find((p) => p.imageUrl)?.imageUrl ?? null) ?? `${SITE_URL}${DEFAULT_OG_IMAGE}`;
@@ -133,7 +133,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ seri:
       {intro && <p style={pStyle}>{intro}</p>}
       <p style={{ ...pStyle, color: "var(--ink)", fontWeight: 600 }}>
         Di ITGabut Toys ada {f.n} produk {cat.label}. {stockSentence} Harganya {rupiah(f.min)}
-        {f.max !== f.min ? ` sampai ${rupiah(f.max)}` : ""} setelah diskon {Math.round(DISCOUNT_RATE * 100)}%.
+        {f.max !== f.min ? ` sampai ${rupiah(f.max)}` : ""} setelah {discountPhrase(cat.products)}.
       </p>
 
       <div style={{ marginTop: 22 }}>
@@ -145,7 +145,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ seri:
       </h2>
       <p style={pStyle}>
         Harga {cat.label} di katalog ITGabut Toys mulai {rupiah(f.min)}
-        {f.max !== f.min ? ` sampai ${rupiah(f.max)}` : ""}, sudah termasuk diskon {Math.round(DISCOUNT_RATE * 100)}%.
+        {f.max !== f.min ? ` sampai ${rupiah(f.max)}` : ""}, sudah termasuk {discountPhrase(cat.products)}.
         {lines.length > 0 ? " Rinciannya per lini:" : ""}
       </p>
       {lines.length > 0 && (

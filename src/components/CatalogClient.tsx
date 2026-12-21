@@ -11,6 +11,7 @@ const PER_PAGE = 12;
 
 interface FilterState {
   q: string;
+  promo: boolean;
   ips: string[];
   types: string[];
   prices: string[];
@@ -18,7 +19,12 @@ interface FilterState {
   page: number;
 }
 
-const INITIAL: FilterState = { q: "", ips: [], types: [], prices: [], sort: "terbaru", page: 1 };
+const INITIAL: FilterState = { q: "", promo: false, ips: [], types: [], prices: [], sort: "terbaru", page: 1 };
+
+function inBucket(p: Product, k: string): boolean {
+  const sale = salePrice(p.price, p.promo);
+  return sale >= PRICE_BUCKETS[k][0] && sale < PRICE_BUCKETS[k][1];
+}
 
 function toggleValue<T>(list: T[], v: T): T[] {
   return list.includes(v) ? list.filter((x) => x !== v) : list.concat([v]);
@@ -32,14 +38,21 @@ export default function CatalogClient({ products }: { products: Product[] }) {
   const matches = (p: Product, skip?: keyof FilterState) => {
     const q = state.q.trim().toLowerCase();
     if (q && !(p.name + " " + p.ip + " " + p.type + " " + p.period).toLowerCase().includes(q)) return false;
+    if (skip !== "promo" && state.promo && !p.promo) return false;
     if (skip !== "ips" && state.ips.length && !state.ips.includes(p.ip)) return false;
     if (skip !== "types" && state.types.length && !state.types.includes(p.type)) return false;
     if (skip !== "prices" && state.prices.length) {
-      const ok = state.prices.some((k) => salePrice(p.price) >= PRICE_BUCKETS[k][0] && salePrice(p.price) < PRICE_BUCKETS[k][1]);
+      const ok = state.prices.some((k) => inBucket(p, k));
       if (!ok) return false;
     }
     return true;
   };
+
+  const promoCount = useMemo(
+    () => products.filter((p) => matches(p, "promo") && p.promo).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [products, state.q, state.ips, state.types, state.prices]
+  );
 
   const ips = useMemo(() => Array.from(new Set(products.map((p) => p.ip))).sort(), [products]);
 
@@ -52,7 +65,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
         checked: state.ips.includes(v),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ips, products, state.q, state.ips, state.types, state.prices]
+    [ips, products, state.q, state.promo, state.ips, state.types, state.prices]
   );
 
   const typeOptions = useMemo(
@@ -64,7 +77,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
         checked: state.types.includes(value),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, products, state.q, state.ips, state.types, state.prices]
+    [t, products, state.q, state.promo, state.ips, state.types, state.prices]
   );
 
   const priceOptions = useMemo(
@@ -74,13 +87,12 @@ export default function CatalogClient({ products }: { products: Product[] }) {
         return {
           value: k,
           label,
-          count: products.filter((p) => matches(p, "prices") && salePrice(p.price) >= PRICE_BUCKETS[k][0] && salePrice(p.price) < PRICE_BUCKETS[k][1])
-            .length,
+          count: products.filter((p) => matches(p, "prices") && inBucket(p, k)).length,
           checked: state.prices.includes(k),
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, products, state.q, state.ips, state.types, state.prices]
+    [t, products, state.q, state.promo, state.ips, state.types, state.prices]
   );
 
   const filtered = useMemo(() => products.filter((p) => matches(p)), [products, state]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,8 +101,8 @@ export default function CatalogClient({ products }: { products: Product[] }) {
     const cmp: Record<string, (a: Product, b: Product) => number> = {
       terbaru: (a, b) => b.sortOrder - a.sortOrder,
       best: (a, b) => Number(b.tag === "best") - Number(a.tag === "best") || a.price - b.price,
-      murah: (a, b) => a.price - b.price,
-      mahal: (a, b) => b.price - a.price,
+      murah: (a, b) => salePrice(a.price, a.promo) - salePrice(b.price, b.promo),
+      mahal: (a, b) => salePrice(b.price, b.promo) - salePrice(a.price, a.promo),
       az: (a, b) => a.name.localeCompare(b.name),
     };
     const fn = cmp[state.sort];
@@ -105,6 +117,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
   const setPage = (n: number) => setState((s) => ({ ...s, page: n }));
 
   const chips: { key: string; label: string; remove: () => void }[] = [];
+  if (state.promo) chips.push({ key: "promo", label: t.filterPromo, remove: () => setState((s) => ({ ...s, promo: false, page: 1 })) });
   state.ips.forEach((v) => chips.push({ key: "i" + v, label: v, remove: () => setState((s) => ({ ...s, ips: toggleValue(s.ips, v), page: 1 })) }));
   state.types.forEach((v) => chips.push({ key: "t" + v, label: v, remove: () => setState((s) => ({ ...s, types: toggleValue(s.types, v), page: 1 })) }));
   state.prices.forEach((v) => {
@@ -270,6 +283,31 @@ export default function CatalogClient({ products }: { products: Product[] }) {
               <path d="M20 20l-4-4"></path>
             </svg>
           </div>
+
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 9,
+              padding: "9px 10px",
+              marginBottom: 18,
+              border: "2px solid var(--ink)",
+              borderRadius: 11,
+              background: state.promo ? "var(--peach)" : "#fff",
+              fontSize: 13.5,
+              fontWeight: 800,
+              cursor: "pointer",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={state.promo}
+              onChange={() => setState((s) => ({ ...s, promo: !s.promo, page: 1 }))}
+              style={{ width: 15, height: 15, accentColor: "var(--orange)", margin: 0, flex: "0 0 auto" }}
+            />
+            <span style={{ flex: 1 }}>{t.filterPromo}</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--muted-3)" }}>{promoCount}</span>
+          </label>
 
           <div className="font-display" style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>
             {t.filterIp}

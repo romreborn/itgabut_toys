@@ -34,6 +34,8 @@ export interface Product {
   seoTitle: string | null;
   /** Optional Shopee product link (affiliate) for "Beli di Shopee"; falls back to the store page. */
   shopeeUrl: string | null;
+  /** Listed in `@/data/promo`: sells at PROMO_RATE instead of the store-wide discount. */
+  promo: boolean;
 }
 
 /** Status badge colors; every fg/bg pair meets WCAG AA (>= 4.5:1). */

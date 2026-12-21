@@ -28,7 +28,7 @@ export default async function ReleaseSchedulePage() {
 
   // Only what the calendar shows, so the client payload stays small.
   const products: Record<string, CalendarProduct> = Object.fromEntries(
-    productRows.map((p) => [p.slug, { slug: p.slug, name: p.name, imageUrl: p.imageUrl, price: p.price, avail: p.avail, shopeeUrl: p.shopeeUrl }]),
+    productRows.map((p) => [p.slug, { slug: p.slug, name: p.name, imageUrl: p.imageUrl, price: p.price, avail: p.avail, shopeeUrl: p.shopeeUrl, promo: p.promo }]),
   );
   const postTitles: Record<string, string> = Object.fromEntries(posts.map((p) => [p.slug, p.title]));
 

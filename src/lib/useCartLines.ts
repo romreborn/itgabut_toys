@@ -68,7 +68,7 @@ export function useCartLines() {
       const setSize = parseSetSize(p.pack);
       const multiplier = variant === "set" && setSize ? setSize : 1;
       // Catalog prices are already shown with the store-wide discount, so the cart charges the sale price directly.
-      const sale = salePrice(p.price);
+      const sale = salePrice(p.price, p.promo);
       const unitPrice = sale * multiplier;
       return {
         slug: l.slug,

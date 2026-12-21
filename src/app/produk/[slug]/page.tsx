@@ -4,7 +4,7 @@ import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/prod
 import { getPostSummaries, getPostsMentioningProduct } from "@/lib/posts";
 import { lineOf } from "@/lib/productLines";
 import { decorate, type DecoratedProduct } from "@/lib/decorate";
-import { DISCOUNT_RATE } from "@/lib/format";
+import { discountPct } from "@/lib/format";
 import { T } from "@/lib/i18n";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/constants";
 import { fitTitle } from "@/lib/seo";
@@ -38,9 +38,7 @@ function metaDescription(p: DecoratedProduct): string {
   if (p.description) return clip(p.description, 158);
   const status = p.avail === "preorder" ? `Pre-order${p.cond ? ` (${p.cond})` : ""}` : p.availLabel;
   return clip(
-    `Beli ${p.name} (${p.ip}, ${p.typeLabel}) di ITGabut Toys. ${p.priceLabel}, diskon ${Math.round(
-      DISCOUNT_RATE * 100
-    )}% dari ${p.listLabel}. ${status}. Ambil di Citra Raya Tangerang, COD, atau kirim ke seluruh Indonesia.`,
+    `Beli ${p.name} (${p.ip}, ${p.typeLabel}) di ITGabut Toys. ${p.priceLabel}, diskon ${discountPct(p.promo)}% dari ${p.listLabel}. ${status}. Ambil di Citra Raya Tangerang, COD, atau kirim ke seluruh Indonesia.`,
     158
   );
 }

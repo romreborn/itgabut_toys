@@ -23,6 +23,7 @@ export interface CalendarProduct {
   price: number;
   avail: Availability;
   shopeeUrl: string | null;
+  promo: boolean;
 }
 
 const AVAIL_LABEL: Record<Availability, string> = { ready: "Ready", preorder: "Pre-order", sold: "Habis" };
@@ -216,7 +217,7 @@ export default function ReleaseCalendar({
                             {p.name}
                           </Link>
                           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 5 }}>
-                            <span style={{ fontSize: 14, fontWeight: 800 }}>{rupiah(salePrice(p.price))}</span>
+                            <span style={{ fontSize: 14, fontWeight: 800 }}>{rupiah(salePrice(p.price, p.promo))}</span>
                             <span className="rc-badge" style={{ background: AVAIL_STYLE[p.avail].bg, color: AVAIL_STYLE[p.avail].fg }}>
                               {AVAIL_LABEL[p.avail]}
                             </span>

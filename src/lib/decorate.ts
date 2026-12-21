@@ -1,10 +1,10 @@
 import { AVAIL_STYLE, type Product } from "@/lib/productShared";
-import { DISCOUNT_LABEL, rupiah, salePrice } from "@/lib/format";
+import { discountLabel, rupiah, salePrice } from "@/lib/format";
 import { waLink } from "@/lib/constants";
 import { Dict } from "@/lib/i18n";
 
 export interface DecoratedProduct extends Product {
-  /** What the customer pays after the store-wide discount. */
+  /** What the customer pays after the store-wide (or promo) discount. */
   salePrice: number;
   /** Sale price, formatted. */
   priceLabel: string;
@@ -36,13 +36,13 @@ export function decorate(p: Product, t: Dict): DecoratedProduct {
     (t.types.find((x) => x[0] === p.type)?.[1] ?? p.type) +
     (p.battery ? " · Battery" : "");
   const setSize = parseSetSize(p.pack);
-  const sale = salePrice(p.price);
+  const sale = salePrice(p.price, p.promo);
   return {
     ...p,
     salePrice: sale,
     priceLabel: rupiah(sale),
     listLabel: rupiah(p.price),
-    discountLabel: DISCOUNT_LABEL,
+    discountLabel: discountLabel(p.promo),
     availLabel: t.avail[p.avail],
     availBg: AVAIL_STYLE[p.avail].bg,
     availFg: AVAIL_STYLE[p.avail].fg,

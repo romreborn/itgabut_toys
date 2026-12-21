@@ -24,7 +24,7 @@ export default async function HomePage() {
   const [products, posts] = await Promise.all([getAllProducts(), getAllPosts()]);
   const lines = summarizeLines(products);
   const categories = groupByCategory(products);
-  const sale = products.map((p) => salePrice(p.price));
+  const sale = products.map((p) => salePrice(p.price, p.promo));
   const range = { min: Math.min(...sale), max: Math.max(...sale) };
 
   // Newest products as an ItemList, so crawlers see the current catalog without running the client-side grid.

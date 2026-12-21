@@ -9,7 +9,7 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import { SHOPEE_URL } from "@/lib/constants";
 import { categoryLabel, categorySlug } from "@/lib/categories";
-import { DISCOUNT_RATE, rupiah } from "@/lib/format";
+import { discountPct, rupiah } from "@/lib/format";
 
 export default function ProductDetail({
   product,
@@ -35,7 +35,7 @@ export default function ProductDetail({
     Object.entries(v).reduce((acc, [k, val]) => acc.split(`{${k}}`).join(String(val)), tpl);
   const setSize = p.isBlind ? p.setSize : null;
   const priceAnswer = [
-    fill(t.aPrice, { name: p.name, sale: p.priceLabel, pct: Math.round(DISCOUNT_RATE * 100), list: p.listLabel }),
+    fill(t.aPrice, { name: p.name, sale: p.priceLabel, pct: discountPct(p.promo), list: p.listLabel }),
     setSize ? fill(t.aPriceSet, { n: setSize, total: rupiah(p.salePrice * setSize) }) : "",
   ]
     .filter(Boolean)
