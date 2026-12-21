@@ -12,6 +12,8 @@ export interface CartLineView {
   imageUrl?: string | null;
   price: number;
   isBlind: boolean;
+  /** Promo blind box: only the whole-set variant can be bought. */
+  promoSetOnly: boolean;
   /** Pieces per whole set (from `pack`), or null when a set price multiplier doesn't apply. */
   setSize: number | null;
   priceLabel: string;
@@ -63,9 +65,11 @@ export function useCartLines() {
         imageUrl: null,
       } as Product);
       const qty = num(l.qty);
-      const variant: "single" | "set" =
+      const baseVariant: "single" | "set" =
         l.variant === "set" && p.type !== "Blind Box" ? "single" : l.variant || "single";
       const setSize = parseSetSize(p.pack);
+      const promoSetOnly = !!p.promo && p.type === "Blind Box" && !!setSize;
+      const variant: "single" | "set" = promoSetOnly ? "set" : baseVariant;
       const multiplier = variant === "set" && setSize ? setSize : 1;
       // Catalog prices are already shown with the store-wide discount, so the cart charges the sale price directly.
       const sale = salePrice(p.price, p.promo);
@@ -77,6 +81,7 @@ export function useCartLines() {
         imageUrl: p.imageUrl,
         price: sale,
         isBlind: p.type === "Blind Box",
+        promoSetOnly,
         setSize,
         priceLabel: rupiah(sale),
         qty: l.qty,

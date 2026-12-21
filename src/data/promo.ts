@@ -5,6 +5,14 @@
  * From the owner's supplier stock list of 21 Dec 2026; the comment is the supplier SKU.
  * Supplier rows that have no product in the database were skipped.
  */
+/** Last day of the promo, inclusive (WIB). After it the products fall back to the normal discount. */
+export const PROMO_UNTIL = "2026-12-22";
+const PROMO_END = new Date(`${PROMO_UNTIL}T23:59:59+07:00`).getTime();
+
+export function isPromo(slug: string, now = Date.now()): boolean {
+  return now <= PROMO_END && PROMO_SLUGS.has(slug);
+}
+
 export const PROMO_SLUGS: ReadonlySet<string> = new Set([
   "marvel-champion-class-lite-03-avengers-doomsday-vol-1", // 81186
   "transformers-sv-05-62", // 71125

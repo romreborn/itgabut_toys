@@ -80,6 +80,11 @@ export default function CartClient() {
                       : `${l.priceLabel} / ${t.qtyUnit}`}
                   </div>
 
+                  {l.promoSetOnly && l.setSize && (
+                    <div style={{ margin: "-4px 0 12px", fontSize: 12.5, fontWeight: 700, color: "#14532D" }}>
+                      {t.promoNote} {t.promoSetNote.replace("{n}", String(l.setSize))}
+                    </div>
+                  )}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-end" }}>
                     <div>
                       <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted-2)", marginBottom: 5 }}>{t.qtyLabel}</div>
@@ -108,6 +113,7 @@ export default function CartClient() {
                     <div>
                       <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted-2)", marginBottom: 5 }}>{t.variant}</div>
                       <div style={{ display: "flex", gap: 6 }}>
+                        {!l.promoSetOnly && (
                         <button
                           onClick={() => patchLine(l.slug, { variant: "single" })}
                           style={{
@@ -123,6 +129,7 @@ export default function CartClient() {
                         >
                           {t.vSingle}
                         </button>
+                        )}
                         {l.isBlind && l.setSize && (
                           <button
                             onClick={() => patchLine(l.slug, { variant: "set" })}

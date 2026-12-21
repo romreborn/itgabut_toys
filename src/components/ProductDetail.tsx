@@ -115,19 +115,53 @@ export default function ProductDetail({
                 padding: "2px 8px",
                 border: "2px solid var(--ink)",
                 borderRadius: 8,
-                background: "var(--peach)",
-                color: "var(--orange-dark)",
+                background: p.promo ? "#1F7A3A" : "var(--peach)",
+                color: p.promo ? "#fff" : "var(--orange-dark)",
                 fontSize: 12.5,
                 fontWeight: 800,
               }}
             >
               {p.discountLabel}
             </span>
+            {p.promo && (
+              <span
+                style={{
+                  padding: "2px 8px",
+                  border: "2px solid var(--ink)",
+                  borderRadius: 8,
+                  background: "#1F7A3A",
+                  color: "#fff",
+                  fontSize: 12.5,
+                  fontWeight: 800,
+                  letterSpacing: ".5px",
+                }}
+              >
+                {t.promoBadge}
+              </span>
+            )}
           </div>
           <div className="font-display" style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.2, color: "var(--orange-dark)", whiteSpace: "nowrap", marginBottom: 6 }}>
             {p.priceLabel}
           </div>
           <p style={{ margin: "0 0 20px", fontSize: 13, color: "var(--muted-2)", fontWeight: 600 }}>{t.priceNote}</p>
+          {p.promo && (
+            <div
+              style={{
+                margin: "-6px 0 20px",
+                padding: "11px 14px",
+                border: "2px solid #1F7A3A",
+                borderRadius: 12,
+                background: "#E6F4EA",
+                color: "#14532D",
+                fontSize: 13.5,
+                fontWeight: 700,
+                lineHeight: 1.55,
+              }}
+            >
+              {t.promoNote}
+              {p.promoSetOnly && p.setSize ? " " + t.promoSetNote.replace("{n}", String(p.setSize)) : ""}
+            </div>
+          )}
 
           <div className="card" style={{ borderRadius: 16, overflow: "hidden", marginBottom: 22 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 14, padding: "12px 16px", borderBottom: "1px solid var(--line)", fontSize: 13.5 }}>

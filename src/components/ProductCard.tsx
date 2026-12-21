@@ -24,6 +24,26 @@ export default function ProductCard({ p }: { p: DecoratedProduct }) {
       <Link href={`/produk/${p.slug}`} target="_blank" rel="noopener noreferrer" style={{ display: "contents" }}>
         <div style={{ position: "relative", aspectRatio: "1", borderBottom: "2px solid var(--ink)" }}>
           <ProductImage name={p.name} seed={`prod-${p.slug}`} imageUrl={p.imageUrl} />
+          {p.promo && (
+            <div
+              style={{
+                position: "absolute",
+                top: 9,
+                left: 9,
+                padding: "4px 9px",
+                border: "2px solid var(--ink)",
+                borderRadius: 999,
+                background: "#1F7A3A",
+                color: "#fff",
+                fontSize: 10,
+                fontWeight: 800,
+                letterSpacing: ".5px",
+                pointerEvents: "none",
+              }}
+            >
+              {t.promoBadge}
+            </div>
+          )}
           {p.hasTag && (
             <div
               style={{
@@ -73,8 +93,8 @@ export default function ProductCard({ p }: { p: DecoratedProduct }) {
                   style={{
                     padding: "1px 6px",
                     borderRadius: 6,
-                    background: "var(--peach)",
-                    color: "var(--orange-dark)",
+                    background: p.promo ? "#1F7A3A" : "var(--peach)",
+                    color: p.promo ? "#fff" : "var(--orange-dark)",
                     fontSize: 11,
                     fontWeight: 800,
                   }}

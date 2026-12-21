@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabaseClient";
 import type { Availability, Product, ProductTag } from "@/lib/productShared";
-import { PROMO_SLUGS } from "@/data/promo";
+import { isPromo } from "@/data/promo";
 
 // Server-side data access. Client components must import types/constants from
 // "@/lib/productShared" instead, so the Supabase SDK stays out of the browser bundle.
@@ -54,7 +54,7 @@ function fromRow(r: ProductRow): Product {
     description: r.description,
     seoTitle: r.seoTitle,
     shopeeUrl: r.shopeeUrl,
-    promo: PROMO_SLUGS.has(r.slug),
+    promo: isPromo(r.slug),
   };
 }
 

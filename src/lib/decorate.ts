@@ -23,6 +23,8 @@ export interface DecoratedProduct extends Product {
   setSize: number | null;
   /** "1 Whole Set = 6 pcs" — only meaningful (and only ever shown) for blind box products. */
   setSizeLabel: string;
+  /** Promo blind boxes are sold per whole set only. */
+  promoSetOnly: boolean;
 }
 
 /** Distributor packaging strings all end in "...= N PCS" regardless of PDQ/CTN wording. */
@@ -50,8 +52,11 @@ export function decorate(p: Product, t: Dict): DecoratedProduct {
     tagLabel: p.tag ? t.tags[p.tag as keyof typeof t.tags] : "",
     typeLabel,
     isBlind: p.type === "Blind Box",
-    waOrderLink: waLink(t.waText + p.name + " (" + rupiah(sale) + ")"),
+    waOrderLink: waLink(
+      t.waText + p.name + " (" + rupiah(sale) + (p.promo ? (p.type === "Blind Box" && setSize ? `, Promo ${t.vSet} ${setSize} ${t.qtyUnit}` : ", Promo") : "") + ")"
+    ),
     setSize,
     setSizeLabel: setSize ? `1 ${t.vSet} = ${setSize} ${t.qtyUnit}` : "",
+    promoSetOnly: p.promo && p.type === "Blind Box" && !!setSize,
   };
 }
