@@ -456,7 +456,7 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     confirmed: true,
     note: "Rilis global. Blind box 9 karakter Mega Man klasik, Battle Network, dan Zero.",
     productSlugs: ["megaman-galaxy-version-01-dimension-cross"],
-    postSlug: "blokees-megaman-galaxy-version-s01-lineup-china-toy-expo-2026",
+    postSlug: "blokees-megaman-galaxy-version-s01-super-mega-man-bass-proto-man",
   },
   {
     id: "avengers-doomsday-film",
