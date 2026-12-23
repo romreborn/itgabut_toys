@@ -459,6 +459,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-megaman-galaxy-version-s01-super-mega-man-bass-proto-man",
   },
   {
+    id: "evangelion-daalamode-q02",
+    date: "2026-12-25",
+    title: "Evangelion DaaLaMode Q 02",
+    kind: "rilis",
+    confirmed: true,
+    note: "Figure chibi 6 karakter Evangelion berseragam sekolah: Shinji, Rei, Asuka, Kaworu, Mari, dan Misato. Harga belum diumumkan.",
+    productSlugs: [],
+    postSlug: "blokees-evangelion-daalamode-q-02-shinji-rei-asuka-kaworu-mari-misato",
+  },
+  {
     id: "avengers-doomsday-film",
     date: "2026-12-16",
     title: "Avengers: Doomsday tayang di bioskop Indonesia",
