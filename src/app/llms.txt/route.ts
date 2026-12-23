@@ -19,7 +19,7 @@ export async function GET() {
     "## Tentang toko",
     "- Menjual figure dan building block figure, kebanyakan Blokees: Transformers, Marvel, Ultraman, Pokemon, Saint Seiya, Star Wars, Evangelion, dan blind box Blokees Wheels.",
     "- Lini yang dijual antara lain Champion Class, Galaxy Version, Action Edition, Fantastics, dan Blokees Wheels. Semua barang masih segel.",
-    "- Semua harga di katalog sudah dipotong diskon 10% dari harga list distributor terbaru, dan diskon 25% untuk produk berlabel Promo (filter Promo di /katalog). Stok dicek ulang lewat WhatsApp sebelum pesanan diproses.",
+    "- Semua harga di katalog sudah dipotong diskon 10% dari harga list distributor terbaru. Stok dicek ulang lewat WhatsApp sebelum pesanan diproses.",
     `- Ambil di toko: Perumahan Citra Raya, Tangerang (chat dulu sebelum datang). COD by appointment di ${MALLS.join(", ")}.`,
     "- Pengiriman ke seluruh Indonesia termasuk luar pulau lewat JNE, J&T, atau Lion Parcel, dipacking dus tebal dan bubble wrap.",
     "- Jual Blokees online: pilih produk di katalog, masukkan ke keranjang, lalu kirim pesanan lewat WhatsApp tanpa daftar akun. Toko juga ada di Shopee.",

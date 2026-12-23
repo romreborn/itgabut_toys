@@ -48,6 +48,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
     return true;
   };
 
+  const hasPromo = useMemo(() => products.some((p) => p.promo), [products]);
   const promoCount = useMemo(
     () => products.filter((p) => matches(p, "promo") && p.promo).length,
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -284,6 +285,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
             </svg>
           </div>
 
+          {hasPromo && (
           <label
             style={{
               display: "flex",
@@ -308,6 +310,7 @@ export default function CatalogClient({ products }: { products: Product[] }) {
             <span style={{ flex: 1 }}>{t.filterPromo}</span>
             <span style={{ fontSize: 11, fontWeight: 600, color: "var(--muted-3)" }}>{promoCount}</span>
           </label>
+          )}
 
           <div className="font-display" style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>
             {t.filterIp}
