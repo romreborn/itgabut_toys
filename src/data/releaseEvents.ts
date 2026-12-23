@@ -469,6 +469,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-evangelion-daalamode-q-02-shinji-rei-asuka-kaworu-mari-misato",
   },
   {
+    id: "dc-legend-absolute-batman",
+    date: "2026-12-25",
+    title: "DC Legend Edition 02 Absolute Batman",
+    kind: "rilis",
+    confirmed: true,
+    note: "Batman raksasa versi komik Absolute Batman dengan palu, gergaji bundar, senapan, dan gergaji rantai.",
+    productSlugs: ["dc-legend-edition-02-absolute-batman"],
+    postSlug: "blokees-dc-legend-edition-02-absolute-batman",
+  },
+  {
     id: "avengers-doomsday-film",
     date: "2026-12-16",
     title: "Avengers: Doomsday tayang di bioskop Indonesia",
