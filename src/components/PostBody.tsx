@@ -4,6 +4,7 @@ import { getProductsBySlugs } from "@/lib/products";
 import { rupiah, salePrice } from "@/lib/format";
 import ProductImage from "@/components/ProductImage";
 import BlogPhoto from "@/components/BlogPhoto";
+import BlogFigure from "@/components/BlogFigure";
 import { LightboxProvider, type LightboxImage } from "@/components/Lightbox";
 
 /** Flattens every real photo in the post (in document order) into one lightbox-navigable list. */
@@ -38,7 +39,7 @@ async function ProductsBlock({ label, productSlugs }: { label: string; productSl
   const items = await getProductsBySlugs(productSlugs);
   if (items.length === 0) return null;
   return (
-    <div className="card" style={{ borderRadius: 18, padding: 18, marginBottom: 22 }}>
+    <div className="card" style={{ borderRadius: 18, padding: 18, marginBottom: 22, clear: "both" }}>
       <div
         style={{
           fontSize: 11,
@@ -88,6 +89,8 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
   const { list: lightboxImages, indexOf } = collectLightboxImages(blocks);
   return (
     <LightboxProvider images={lightboxImages}>
+      {/* flow-root keeps floated photos (.blog-fig) inside the article */}
+      <div style={{ display: "flow-root" }}>
       {await Promise.all(
         blocks.map(async (b, n) => {
           if (b.t === "h") {
@@ -113,16 +116,13 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           }
           if (b.t === "img") {
             const idx = b.url ? indexOf.get(`img-${n}`) : undefined;
+            if (idx !== undefined) return <BlogFigure key={n} index={idx} url={b.url!} caption={b.caption} />;
             return (
               <figure key={n} style={{ margin: "0 0 22px" }}>
                 <div className="card" style={{ borderRadius: 16, overflow: "hidden", boxShadow: "4px 4px 0 var(--ink)" }}>
-                  {idx !== undefined ? (
-                    <BlogPhoto index={idx} url={b.url!} alt={b.caption} />
-                  ) : (
-                    <div style={{ aspectRatio: "16/9" }}>
-                      <ProductImage name={b.caption} seed={b.id} imageUrl={null} />
-                    </div>
-                  )}
+                  <div style={{ aspectRatio: "16/9" }}>
+                    <ProductImage name={b.caption} seed={b.id} imageUrl={null} />
+                  </div>
                 </div>
                 <figcaption style={{ marginTop: 9, fontSize: 12.5, fontWeight: 600, color: "var(--muted-3)" }}>
                   {b.caption}
@@ -132,7 +132,7 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           }
           if (b.t === "gallery") {
             return (
-              <figure key={n} style={{ margin: "0 0 22px" }}>
+              <figure key={n} style={{ margin: "0 0 22px", clear: "both" }}>
                 <div
                   style={{
                     display: "grid",
@@ -187,7 +187,7 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           if (b.t === "list") {
             const ListTag = b.ordered ? "ol" : "ul";
             return (
-              <ListTag key={n} style={{ margin: "0 0 22px", paddingLeft: 24, fontSize: 16.5, lineHeight: 1.7, color: "#3F2A1D" }}>
+              <ListTag key={n} style={{ display: "flow-root", margin: "0 0 22px", paddingLeft: 24, fontSize: 16.5, lineHeight: 1.7, color: "#3F2A1D" }}>
                 {b.items.map((item, i) => (
                   <li key={i} style={{ marginBottom: 6 }}>
                     {item}
@@ -198,7 +198,7 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           }
           if (b.t === "table") {
             return (
-              <figure key={n} style={{ margin: "0 0 22px" }}>
+              <figure key={n} style={{ margin: "0 0 22px", clear: "both" }}>
                 <div className="card" style={{ borderRadius: 14, overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14.5, lineHeight: 1.5 }}>
                     <thead>
@@ -271,6 +271,7 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           return null;
         })
       )}
+      </div>
     </LightboxProvider>
   );
 }

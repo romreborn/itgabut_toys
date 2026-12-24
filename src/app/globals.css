@@ -558,3 +558,24 @@ body {
     border-radius: 9px;
   }
 }
+
+/* Blog body photos (BlogFigure): full width on phones; on wider screens they float right so the
+   text wraps beside them, and consecutive photos stack down the right side. Landscape photos get
+   .is-wide after load and go back to full width. */
+.blog-fig {
+  margin: 0 0 22px;
+}
+@media (min-width: 760px) {
+  .blog-fig {
+    float: right;
+    clear: right;
+    width: 44%;
+    margin: 6px 0 18px 26px;
+  }
+  .blog-fig.is-wide {
+    float: none;
+    width: auto;
+    margin: 0 0 22px;
+    clear: both;
+  }
+}
