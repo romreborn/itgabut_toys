@@ -9,7 +9,7 @@ export interface LightboxImage {
 
 const LightboxContext = createContext<((index: number) => void) | null>(null);
 
-/** Consumed by GalleryImage to open the shared lightbox at a specific index. */
+/** Consumed by BlogPhoto to open the shared lightbox at a specific index. */
 export function useLightbox() {
   const open = useContext(LightboxContext);
   if (!open) throw new Error("useLightbox must be used within a LightboxProvider");
@@ -20,7 +20,7 @@ export function useLightbox() {
  * Scopes a click-to-zoom lightbox (with left/right/swipe navigation) around
  * whatever images are registered in `images`. Wrap a region of the page
  * (e.g. the post body, or just the cover photo) with this, then render each
- * photo through <GalleryImage> with its index into that same array.
+ * photo through <BlogPhoto> with its index into that same array.
  */
 export function LightboxProvider({ images, children }: { images: LightboxImage[]; children: React.ReactNode }) {
   const [index, setIndex] = useState<number | null>(null);

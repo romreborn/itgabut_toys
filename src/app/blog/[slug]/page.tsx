@@ -5,7 +5,7 @@ import { getAllPosts, getPostBySlug, collectFaqItems, collectPostImages } from "
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/constants";
 import { fitTitle } from "@/lib/seo";
 import ProductImage from "@/components/ProductImage";
-import GalleryImage from "@/components/GalleryImage";
+import BlogPhoto from "@/components/BlogPhoto";
 import { LightboxProvider } from "@/components/Lightbox";
 import PostBody from "@/components/PostBody";
 
@@ -162,15 +162,15 @@ export default async function PostPage({
           {post.title}
         </h1>
         <div className="card" style={{ borderRadius: 20, overflow: "hidden", boxShadow: "6px 6px 0 var(--orange)", marginBottom: 30 }}>
-          <div style={{ aspectRatio: "16/9" }}>
-            {post.coverImageUrl ? (
-              <LightboxProvider images={[{ url: post.coverImageUrl, alt: post.title }]}>
-                <GalleryImage index={0} name={post.title} seed={"blog-cover-" + post.slug} imageUrl={post.coverImageUrl} priority />
-              </LightboxProvider>
-            ) : (
+          {post.coverImageUrl ? (
+            <LightboxProvider images={[{ url: post.coverImageUrl, alt: post.title }]}>
+              <BlogPhoto index={0} url={post.coverImageUrl} alt={post.title} priority />
+            </LightboxProvider>
+          ) : (
+            <div style={{ aspectRatio: "16/9" }}>
               <ProductImage name={post.title} seed={"blog-cover-" + post.slug} imageUrl={null} priority />
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         <PostBody blocks={post.body} />

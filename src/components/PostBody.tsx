@@ -3,7 +3,7 @@ import { PostBlock } from "@/lib/posts";
 import { getProductsBySlugs } from "@/lib/products";
 import { rupiah, salePrice } from "@/lib/format";
 import ProductImage from "@/components/ProductImage";
-import GalleryImage from "@/components/GalleryImage";
+import BlogPhoto from "@/components/BlogPhoto";
 import { LightboxProvider, type LightboxImage } from "@/components/Lightbox";
 
 /** Flattens every real photo in the post (in document order) into one lightbox-navigable list. */
@@ -116,13 +116,13 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
             return (
               <figure key={n} style={{ margin: "0 0 22px" }}>
                 <div className="card" style={{ borderRadius: 16, overflow: "hidden", boxShadow: "4px 4px 0 var(--ink)" }}>
-                  <div style={{ aspectRatio: "16/9" }}>
-                    {idx !== undefined ? (
-                      <GalleryImage index={idx} name={b.caption} seed={b.id} imageUrl={b.url!} />
-                    ) : (
+                  {idx !== undefined ? (
+                    <BlogPhoto index={idx} url={b.url!} alt={b.caption} />
+                  ) : (
+                    <div style={{ aspectRatio: "16/9" }}>
                       <ProductImage name={b.caption} seed={b.id} imageUrl={null} />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
                 <figcaption style={{ marginTop: 9, fontSize: 12.5, fontWeight: 600, color: "var(--muted-3)" }}>
                   {b.caption}
@@ -137,6 +137,7 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                    alignItems: "start",
                     gap: 12,
                   }}
                 >
@@ -146,14 +147,12 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
                       className="card"
                       style={{ borderRadius: 16, overflow: "hidden", boxShadow: "4px 4px 0 var(--ink)" }}
                     >
-                      <div style={{ aspectRatio: "4/5" }}>
-                        <GalleryImage
-                          index={indexOf.get(`gallery-${n}-${i}`)!}
-                          name={img.alt}
-                          seed={`gallery-${n}-${i}`}
-                          imageUrl={img.url}
-                        />
-                      </div>
+                      <BlogPhoto
+                        index={indexOf.get(`gallery-${n}-${i}`)!}
+                        url={img.url}
+                        alt={img.alt}
+                        sizes="(max-width: 640px) 100vw, 360px"
+                      />
                     </div>
                   ))}
                 </div>
