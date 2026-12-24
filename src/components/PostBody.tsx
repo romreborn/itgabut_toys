@@ -39,7 +39,7 @@ async function ProductsBlock({ label, productSlugs }: { label: string; productSl
   const items = await getProductsBySlugs(productSlugs);
   if (items.length === 0) return null;
   return (
-    <div className="card" style={{ borderRadius: 18, padding: 18, marginBottom: 22, clear: "both" }}>
+    <div className="card" style={{ borderRadius: 18, padding: 18, marginBottom: 22, display: "flow-root" }}>
       <div
         style={{
           fontSize: 11,
@@ -116,6 +116,30 @@ export default async function PostBody({ blocks }: { blocks: PostBlock[] }) {
           }
           if (b.t === "img") {
             const idx = b.url ? indexOf.get(`img-${n}`) : undefined;
+            // Back-to-back photos render as one side-by-side row instead of a stack of floats,
+            // which left a tall empty gap beside them when the text around them was short.
+            const isPhoto = (x: PostBlock | undefined) => x?.t === "img" && !!x.url;
+            if (idx !== undefined && isPhoto(blocks[n - 1])) return null;
+            if (idx !== undefined && isPhoto(blocks[n + 1])) {
+              let end = n;
+              while (isPhoto(blocks[end + 1])) end++;
+              const run = blocks.slice(n, end + 1).map((x, i) => ({ block: x as Extract<PostBlock, { t: "img" }>, at: n + i }));
+              return (
+                <div
+                  key={n}
+                  style={{ clear: "both", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", alignItems: "start", gap: 14, margin: "0 0 22px" }}
+                >
+                  {run.map(({ block, at }) => (
+                    <figure key={at} style={{ margin: 0 }}>
+                      <div className="card" style={{ borderRadius: 16, overflow: "hidden", boxShadow: "4px 4px 0 var(--ink)" }}>
+                        <BlogPhoto index={indexOf.get(`img-${at}`)!} url={block.url!} alt={block.caption} sizes="(max-width: 640px) 100vw, 360px" />
+                      </div>
+                      <figcaption style={{ marginTop: 9, fontSize: 12.5, fontWeight: 600, color: "var(--muted-3)" }}>{block.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              );
+            }
             if (idx !== undefined) return <BlogFigure key={n} index={idx} url={b.url!} caption={b.caption} />;
             return (
               <figure key={n} style={{ margin: "0 0 22px" }}>
