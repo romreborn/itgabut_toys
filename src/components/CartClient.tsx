@@ -110,6 +110,7 @@ export default function CartClient() {
                         <span style={{ fontSize: 13, fontWeight: 700, color: "var(--muted)" }}>{t.qtyUnit}</span>
                       </div>
                     </div>
+                    {l.ofcStock === null && (
                     <div>
                       <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted-2)", marginBottom: 5 }}>{t.variant}</div>
                       <div style={{ display: "flex", gap: 6 }}>
@@ -149,7 +150,22 @@ export default function CartClient() {
                         )}
                       </div>
                     </div>
+                    )}
                   </div>
+                  {l.ofcStock !== null && (
+                    <div
+                      style={{
+                        marginTop: 10,
+                        fontSize: 12.5,
+                        fontWeight: 700,
+                        color: (parseInt(l.qty, 10) || 0) > l.ofcStock ? "var(--orange-dark)" : "var(--green-dark)",
+                      }}
+                    >
+                      {(parseInt(l.qty, 10) || 0) > l.ofcStock
+                        ? t.ofcOverStock.replace("{n}", String(l.ofcStock))
+                        : t.ofcCartNote.replace("{n}", String(l.ofcStock))}
+                    </div>
+                  )}
                 </div>
                 <div style={{ flex: "0 0 auto", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 10, marginLeft: "auto" }}>
                   <div className="font-display" style={{ fontSize: 19, fontWeight: 800, whiteSpace: "nowrap" }}>

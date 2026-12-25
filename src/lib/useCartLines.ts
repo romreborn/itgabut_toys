@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { getProductsBySlugs, Product } from "@/lib/products";
 import { parseSetSize } from "@/lib/decorate";
 import { rupiah, salePrice } from "@/lib/format";
+import { isOfcCartKey, ofcFromCartKey } from "@/data/ofc";
 
 export interface CartLineView {
   slug: string;
@@ -22,6 +23,8 @@ export interface CartLineView {
   variantLabel: string;
   lineLabel: string;
   lineTotal: number;
+  /** OFC characters only: pieces left, which caps the quantity. Null for catalog products. */
+  ofcStock: number | null;
 }
 
 function num(v: string): number {
@@ -35,7 +38,9 @@ export function useCartLines() {
   const [products, setProducts] = useState<Record<string, Product>>({});
 
   useEffect(() => {
-    const missing = cart.map((l) => l.slug).filter((s) => !(s in products));
+    // OFC lines come from `@/data/ofc`; their series product is fetched only for its photo.
+    const slugs = cart.map((l) => (isOfcCartKey(l.slug) ? ofcFromCartKey(l.slug)?.series.productSlug : l.slug));
+    const missing = [...new Set(slugs.filter((s): s is string => !!s && !(s in products)))];
     if (missing.length === 0) return;
     let cancelled = false;
     getProductsBySlugs(missing).then((rows) => {
@@ -56,6 +61,27 @@ export function useCartLines() {
 
   const lines = useMemo<CartLineView[]>(() => {
     return cart.map((l) => {
+      const ofc = isOfcCartKey(l.slug) ? ofcFromCartKey(l.slug) : null;
+      if (ofc) {
+        const total = ofc.item.price * num(l.qty);
+        return {
+          slug: l.slug,
+          name: `OFC ${ofc.series.name}: ${ofc.item.name}`,
+          ip: "OFC (Open For Check)",
+          imageUrl: ofc.series.productSlug ? products[ofc.series.productSlug]?.imageUrl : null,
+          price: ofc.item.price,
+          isBlind: false,
+          promoSetOnly: false,
+          setSize: null,
+          priceLabel: rupiah(ofc.item.price),
+          qty: l.qty,
+          variant: "single" as const,
+          variantLabel: t.vOfc,
+          lineLabel: rupiah(total),
+          lineTotal: total,
+          ofcStock: ofc.item.stock,
+        };
+      }
       const p = products[l.slug] ?? ({
         name: "",
         price: 0,
@@ -89,13 +115,15 @@ export function useCartLines() {
         variantLabel: variant === "set" ? t.vSet : t.vSingle,
         lineLabel: rupiah(unitPrice * qty),
         lineTotal: unitPrice * qty,
+        ofcStock: null,
       };
     });
   }, [cart, products, t]);
 
   const subtotal = lines.reduce((a, l) => a + l.lineTotal, 0);
   const grand = subtotal;
-  const cartReady = lines.length > 0 && lines.every((l) => num(l.qty) >= 1 && l.variant);
+  const cartReady =
+    lines.length > 0 && lines.every((l) => num(l.qty) >= 1 && l.variant && (l.ofcStock === null || num(l.qty) <= l.ofcStock));
 
   return { lines, subtotal, grand, cartReady, patchLine, removeLine };
 }

@@ -39,8 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, lastModified: latestAny, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/jadwal-rilis`, lastModified: latestAny, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/ofc`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/tentang`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/games`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   // One page per catalog category; lastmod = newest product update in that category.

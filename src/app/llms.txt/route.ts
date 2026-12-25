@@ -31,7 +31,7 @@ export async function GET() {
     `- [Tentang & kontak](${SITE_URL}/tentang): profil toko, cara ambil, COD, dan pengiriman.`,
     `- [Blog](${SITE_URL}/blog): info rilis, bocoran lineup, dan panduan Blokees.`,
     `- [Jadwal rilis Blokees](${SITE_URL}/jadwal-rilis): kalender tanggal rilis produk baru, pameran, dan film terkait.`,
-    `- [Spinner wheel](${SITE_URL}/games): tools undian gratis.`,
+    `- [OFC (Open For Check)](${SITE_URL}/ofc): blind box Blokees yang sudah dibuka untuk cek karakter, dijual per karakter. Original versi global, QR belum di-scan.`,
     "",
     "## Katalog per seri",
     ...categories.map((c) => `- [${c.label}](${SITE_URL}/katalog/${c.slug}): ${c.products.length} produk.`),

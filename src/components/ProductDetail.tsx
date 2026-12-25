@@ -15,11 +15,14 @@ export default function ProductDetail({
   product,
   related,
   posts = [],
+  ofc = null,
 }: {
   product: Product;
   related: Product[];
   /** Blog posts that link this product, shown as "related articles". */
   posts?: { slug: string; title: string; date: string }[];
+  /** Opened-and-checked characters of this series on /ofc, when there are any. */
+  ofc?: { id: string; count: number; minPrice: number; names: string[] } | null;
 }) {
   const { t } = useLanguage();
   const { addToCart } = useCart();
@@ -218,6 +221,27 @@ export default function ProductDetail({
             </a>
           </div>
           <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, color: "var(--muted)" }}>{t.detailPickup}</p>
+
+          {ofc && (
+            <div className="card" style={{ marginTop: 22, borderRadius: 16, background: "var(--peach)", padding: "16px 18px" }}>
+              <h2 className="font-display" style={{ fontSize: 19, fontWeight: 800, margin: "0 0 6px" }}>
+                {t.ofcTitle}
+              </h2>
+              <p style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.65, color: "var(--muted)" }}>
+                {fill(t.ofcText, { n: ofc.count, price: rupiah(ofc.minPrice) })}
+              </p>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
+                {ofc.names.map((name) => (
+                  <span key={name} className="pill" style={{ background: "#fff", padding: "3px 9px", fontSize: 12, fontWeight: 700 }}>
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <Link href={`/ofc#${ofc.id}`} className="btn btn-orange" style={{ width: "100%" }}>
+                {t.ofcCta}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
 

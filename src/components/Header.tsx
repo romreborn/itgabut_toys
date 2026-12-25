@@ -87,10 +87,10 @@ export default function Header() {
             {t.navReleases}
           </Link>
           <Link
-            href="/games" prefetch={false}
+            href="/ofc"
             style={{ padding: "8px 11px", borderRadius: 9, fontSize: 13.5, fontWeight: 600, color: "var(--ink)" }}
           >
-            {t.navGames}
+            {t.navOfc}
           </Link>
           <Link
             href="/tentang"
@@ -242,8 +242,8 @@ export default function Header() {
           <Link href="/jadwal-rilis" onClick={() => setMenuOpen(false)} style={{ padding: "10px 4px", fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>
             {t.navReleases}
           </Link>
-          <Link href="/games" prefetch={false} onClick={() => setMenuOpen(false)} style={{ padding: "10px 4px", fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>
-            {t.navGames}
+          <Link href="/ofc" onClick={() => setMenuOpen(false)} style={{ padding: "10px 4px", fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>
+            {t.navOfc}
           </Link>
           <Link href="/tentang" onClick={() => setMenuOpen(false)} style={{ padding: "10px 4px", fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>
             {t.navAbout}

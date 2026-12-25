@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     "kocok arisan online",
   ],
   alternates: { canonical: "/games" },
+  // Hidden for now: unlinked from the nav, sitemap and llms.txt in favor of /ofc.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Spinner Wheel Gratis & Tools Undian Online | ITGabut Toys",
     description:
