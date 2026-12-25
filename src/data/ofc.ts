@@ -6,6 +6,8 @@
  * From the owner's sheet "Stok-Karakter-Blindbox-20261225". `productSlug` is null for series
  * with no matching catalog product; those still list on /ofc.
  */
+import { rupiah } from "@/lib/format";
+
 export const OFC_STOCK_AS_OF = "25 Desember 2026";
 
 export interface OfcItem {
@@ -20,6 +22,8 @@ export interface OfcSeries {
   /** Anchor on /ofc. */
   id: string;
   name: string;
+  /** Same value as the catalog product `ip`, used for the IP filter on /ofc. */
+  ip: string;
   productSlug: string | null;
   items: OfcItem[];
 }
@@ -27,6 +31,7 @@ export interface OfcSeries {
 export const OFC_SERIES: OfcSeries[] = [
   {
     id: "jurassic-world-ts03",
+    ip: "Jurassic World",
     name: "Blokees Jurassic World Terraventure TS03",
     productSlug: "jurassic-world-terraventure-ts03-65",
     items: [
@@ -35,6 +40,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "jurassic-world-ts04",
+    ip: "Jurassic World",
     name: "Blokees Jurassic World Terraventure TS04",
     productSlug: "jurassic-world-terraventure-ts04-4",
     items: [
@@ -55,6 +61,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "jurassic-world-ts05",
+    ip: "Jurassic World",
     name: "Blokees Jurassic World Terraventure TS05",
     productSlug: "jurassic-world-terraventure-ts05",
     items: [
@@ -75,6 +82,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "marvel-cc-lite-01",
+    ip: "Marvel",
     name: "Blokees Marvel Champion Class Lite 01 Spider-Man: Brand New Day",
     productSlug: "marvel-hero-cc-lite01-39",
     items: [
@@ -83,6 +91,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "marvel-cc-lite-02",
+    ip: "Marvel",
     name: "Blokees Marvel Champion Class Lite 02 Avengers Endgame",
     productSlug: "marvel-hero-cc-lite02-avengers-12",
     items: [
@@ -96,6 +105,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "marvel-cc-lite-03",
+    ip: "Marvel",
     name: "Blokees Marvel Champion Class Lite 03 Avengers: Doomsday Vol. 1",
     productSlug: "marvel-champion-class-lite-03-avengers-doomsday-vol-1",
     items: [
@@ -107,6 +117,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "naruto-gv-04",
+    ip: "Naruto",
     name: "Blokees Naruto Shippuden Galaxy Version 04 War Begins",
     productSlug: "naruto-galaxy-version04-war-begins-67",
     items: [
@@ -121,37 +132,8 @@ export const OFC_SERIES: OfcSeries[] = [
     ],
   },
   {
-    id: "saint-seiya-gv-03",
-    name: "Blokees Saint Seiya Galaxy Version 03 Gold Zodiac 1",
-    productSlug: "saint-seiya-galaxy-version-gv-03-181",
-    items: [
-      { name: "Aries Mu", stock: 1, price: 89900 },
-      { name: "Cancer Deathmask", stock: 1, price: 89900 },
-      { name: "Kiki", stock: 1, price: 89900 },
-      { name: "Leo Aiolia", stock: 1, price: 89900 },
-      { name: "Lionet Ban", stock: 1, price: 89900 },
-      { name: "Sagitta Tramy", stock: 1, price: 89900 },
-      { name: "Saori Kido", stock: 1, price: 89900 },
-      { name: "Shiryu (Casual Outfit)", stock: 1, price: 89900 },
-      { name: "Taurus Aldebaran", stock: 1, price: 89900 },
-    ],
-  },
-  {
-    id: "saint-seiya-gv-04",
-    name: "Blokees Saint Seiya Galaxy Version 04 Gold Zodiac 2",
-    productSlug: "saint-seiya-galaxy-version-gv-04-180",
-    items: [
-      { name: "Andromeda Shun (Final)", stock: 1, price: 89900 },
-      { name: "Bear Geki", stock: 1, price: 89900 },
-      { name: "Chamaeleon June", stock: 1, price: 89900 },
-      { name: "Pegasus Seiya (Final)", stock: 1, price: 89900 },
-      { name: "Phoenix Ikki (Final)", stock: 1, price: 89900 },
-      { name: "Shun (Casual Outfit)", stock: 1, price: 89900 },
-      { name: "Virgo Shaka", stock: 1, price: 89900 },
-    ],
-  },
-  {
     id: "saint-seiya-gv-05",
+    ip: "Saint Seiya",
     name: "Blokees Saint Seiya Galaxy Version 05 The Hades Invasion",
     productSlug: "saint-seiya-galaxy-version-gv-05-the-hades-invasion-254",
     items: [
@@ -168,6 +150,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "toy-story-elite-01",
+    ip: "Toy Story",
     name: "Blokees Toy Story Elite Version 01",
     productSlug: "toy-story-elite-version-01-56",
     items: [
@@ -180,6 +163,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "toy-story-daadoos-art-01",
+    ip: "Toy Story",
     name: "Blokees Toy Story daadoos Art 01 Heartful Playtime",
     productSlug: null,
     items: [
@@ -193,6 +177,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "toy-story-daadoos-mate-01",
+    ip: "Toy Story",
     name: "Blokees Toy Story daadoos Mate 01 Plushie Memories",
     productSlug: null,
     items: [
@@ -206,6 +191,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "transformers-dv-08",
+    ip: "Transformers",
     name: "Blokees Transformers Defender Version 08 (5,5 cm)",
     productSlug: "transformers-dv08-galaxy-shining-5-5cm-38",
     items: [
@@ -221,6 +207,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "transformers-gv-12",
+    ip: "Transformers",
     name: "Blokees Transformers Galaxy Version 12 The Kings",
     productSlug: null,
     items: [
@@ -237,6 +224,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "ultraman-gvs-01",
+    ip: "Ultraman",
     name: "Blokees Ultraman GVS 01 (Mobile Version) Blazar's Starlight",
     productSlug: "ultraman-gvs-01-mobile-version-blazar-s-starlight-249",
     items: [
@@ -247,6 +235,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "ultraman-gvs-02",
+    ip: "Ultraman",
     name: "Blokees Ultraman GVS 02",
     productSlug: "ultraman-gvs-02-72",
     items: [
@@ -263,6 +252,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "ultraman-gvs-03",
+    ip: "Ultraman",
     name: "Blokees Ultraman GVS 03 Blazing Courage",
     productSlug: "ultraman-gvs-03-blazing-courage-26",
     items: [
@@ -276,6 +266,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "ultraman-svs-01",
+    ip: "Ultraman",
     name: "Blokees Ultraman Shining Version S 01 Light of the Ancient Era",
     productSlug: "shining-version-s-01-light-of-the-ancient-era-55",
     items: [
@@ -287,6 +278,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-batman-e01",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Batman E01 Gotham Velocity",
     productSlug: "blokees-wheels-batman-e01-gotham-velocity-53",
     items: [
@@ -300,6 +292,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-batman-e02",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Batman E02 The Dark Knight",
     productSlug: "blokees-wheels-batman-e02-30",
     items: [
@@ -313,6 +306,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-transformers-c03",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Transformers C03 Wreck'N Rule 2",
     productSlug: "blokees-wheels-transformers-c03-blindbox-64",
     items: [
@@ -332,6 +326,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-transformers-c04",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Transformers C04 Heart of the Ark",
     productSlug: "blokees-wheels-transformers-c04-blindbox-37",
     items: [
@@ -348,6 +343,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-transformers-c05",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Transformers C05 Spark of Legacy",
     productSlug: "blokees-wheels-transformers-c05-spark-of-legacy",
     items: [
@@ -368,6 +364,7 @@ export const OFC_SERIES: OfcSeries[] = [
   },
   {
     id: "wheels-ultraman-c03",
+    ip: "Blokees Wheels",
     name: "Blokees Wheels Ultraman C03 Light & Shadow Clash",
     productSlug: "blokees-wheels-ultraman-c03-light-shadow-clash-8",
     items: [
@@ -385,6 +382,24 @@ export const OFC_SERIES: OfcSeries[] = [
 
 export function ofcSeriesFor(productSlug: string): OfcSeries | undefined {
   return OFC_SERIES.find((s) => s.productSlug === productSlug);
+}
+
+/** "Beli OFC" WhatsApp message: the item is filled in, the buyer completes their name and delivery choice. */
+export function ofcOrderMessage(series: OfcSeries, item: OfcItem): string {
+  const character = item.secret && !/secret/i.test(item.name) ? `${item.name} (Secret)` : item.name;
+  return [
+    "Halo ITGabut Toys, saya mau beli OFC (Open For Check):",
+    `Seri: ${series.name}`,
+    `Karakter: ${character}`,
+    `Harga: ${rupiah(item.price)}`,
+    "Jumlah: 1 pcs",
+    "",
+    "Nama: ",
+    "Ambil di toko / COD / Kirim: ",
+    "Alamat (kalau dikirim): ",
+    "",
+    "Apakah stoknya masih ada?",
+  ].join("\n");
 }
 
 export function ofcMinPrice(series: OfcSeries): number {
