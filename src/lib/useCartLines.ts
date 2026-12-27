@@ -5,6 +5,7 @@ import { getProductsBySlugs, Product } from "@/lib/products";
 import { parseSetSize } from "@/lib/decorate";
 import { rupiah, salePrice } from "@/lib/format";
 import { isOfcCartKey, ofcFromCartKey } from "@/data/ofc";
+import { getOfcPrices } from "@/lib/ofcPrices";
 
 export interface CartLineView {
   slug: string;
@@ -36,6 +37,20 @@ export function useCartLines() {
   const { cart, patchLine, removeLine } = useCart();
   const { t } = useLanguage();
   const [products, setProducts] = useState<Record<string, Product>>({});
+  // Admin-set OFC prices; null until loaded, so checkout waits rather than sending a stale sheet price.
+  const [ofcPrices, setOfcPrices] = useState<Record<string, number> | null>(null);
+  const hasOfc = cart.some((l) => isOfcCartKey(l.slug));
+
+  useEffect(() => {
+    if (!hasOfc || ofcPrices) return;
+    let cancelled = false;
+    getOfcPrices().then((prices) => {
+      if (!cancelled) setOfcPrices(prices);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasOfc, ofcPrices]);
 
   useEffect(() => {
     // OFC lines come from `@/data/ofc`; their series product is fetched only for its photo.
@@ -63,17 +78,18 @@ export function useCartLines() {
     return cart.map((l) => {
       const ofc = isOfcCartKey(l.slug) ? ofcFromCartKey(l.slug) : null;
       if (ofc) {
-        const total = ofc.item.price * num(l.qty);
+        const price = ofcPrices?.[l.slug] ?? ofc.item.price;
+        const total = price * num(l.qty);
         return {
           slug: l.slug,
           name: `OFC ${ofc.series.name}: ${ofc.item.name}`,
           ip: "OFC (Open For Check)",
           imageUrl: ofc.series.productSlug ? products[ofc.series.productSlug]?.imageUrl : null,
-          price: ofc.item.price,
+          price,
           isBlind: false,
           promoSetOnly: false,
           setSize: null,
-          priceLabel: rupiah(ofc.item.price),
+          priceLabel: rupiah(price),
           qty: l.qty,
           variant: "single" as const,
           variantLabel: t.vOfc,
@@ -118,12 +134,14 @@ export function useCartLines() {
         ofcStock: null,
       };
     });
-  }, [cart, products, t]);
+  }, [cart, products, ofcPrices, t]);
 
   const subtotal = lines.reduce((a, l) => a + l.lineTotal, 0);
   const grand = subtotal;
   const cartReady =
-    lines.length > 0 && lines.every((l) => num(l.qty) >= 1 && l.variant && (l.ofcStock === null || num(l.qty) <= l.ofcStock));
+    lines.length > 0 &&
+    (!hasOfc || ofcPrices !== null) &&
+    lines.every((l) => num(l.qty) >= 1 && l.variant && (l.ofcStock === null || num(l.qty) <= l.ofcStock));
 
   return { lines, subtotal, grand, cartReady, patchLine, removeLine };
 }

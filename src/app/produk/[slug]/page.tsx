@@ -10,7 +10,8 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/constants";
 import { fitTitle } from "@/lib/seo";
 import ProductDetail from "@/components/ProductDetail";
 import { categoryLabel, categorySlug } from "@/lib/categories";
-import { ofcMinPrice, ofcSeriesFor } from "@/data/ofc";
+import { ofcMinPrice, ofcSeriesFor, withOfcPrices } from "@/data/ofc";
+import { getOfcPrices } from "@/lib/ofcPrices";
 
 // New products added in Supabase after the last build still render (ISR),
 // and existing pages pick up price/stock/photo edits within 60s.
@@ -99,7 +100,8 @@ export default async function ProductPage({
     getPostSummaries(guideSlugs),
   ]);
   const posts = [...mentions, ...guides.filter((g) => !mentions.some((m) => m.slug === g.slug))];
-  const ofc = ofcSeriesFor(product.slug);
+  const ofcSheet = ofcSeriesFor(product.slug);
+  const ofc = ofcSheet ? withOfcPrices([ofcSheet], await getOfcPrices())[0] : undefined;
   const url = `${SITE_URL}/produk/${p.slug}`;
   const image = absoluteImage(p.imageUrl);
 

@@ -402,6 +402,11 @@ export function ofcOrderMessage(series: OfcSeries, item: OfcItem): string {
   ].join("\n");
 }
 
+/** Applies admin-set prices (`ofc_prices`, keyed by `ofcCartKey`) over the sheet prices. */
+export function withOfcPrices<T extends OfcSeries>(series: T[], prices: Record<string, number>): T[] {
+  return series.map((s) => ({ ...s, items: s.items.map((i) => (prices[ofcCartKey(s, i)] ? { ...i, price: prices[ofcCartKey(s, i)] } : i)) }));
+}
+
 export function ofcMinPrice(series: OfcSeries): number {
   return Math.min(...series.items.map((i) => i.price));
 }

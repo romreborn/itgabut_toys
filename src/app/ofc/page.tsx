@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OFC_SERIES, OFC_STOCK_AS_OF, ofcMinPrice } from "@/data/ofc";
+import { OFC_SERIES, OFC_STOCK_AS_OF, ofcMinPrice, withOfcPrices } from "@/data/ofc";
 import { getProductsBySlugs } from "@/lib/products";
+import { getOfcPrices } from "@/lib/ofcPrices";
 import { rupiah } from "@/lib/format";
 import { DEFAULT_OG_IMAGE, SITE_URL, waLink } from "@/lib/constants";
 import OfcCatalog, { type OfcCatalogSeries } from "@/components/OfcCatalog";
@@ -19,16 +20,15 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} | ITGabut Toys`, description: DESCRIPTION, url: "/ofc", type: "website", images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }] },
 };
 
-const characterCount = OFC_SERIES.reduce((n, s) => n + s.items.length, 0);
-const lowestPrice = Math.min(...OFC_SERIES.map(ofcMinPrice));
-
 const h2Style = { fontSize: "clamp(21px,2.6vw,28px)", fontWeight: 800, margin: "48px 0 10px", letterSpacing: "-.4px" } as const;
 const pStyle = { margin: "0 0 14px", fontSize: 15.5, lineHeight: 1.75, color: "var(--muted)", maxWidth: "72ch" } as const;
 
 export default async function OfcPage() {
-  const products = await getProductsBySlugs(OFC_SERIES.flatMap((s) => (s.productSlug ? [s.productSlug] : [])));
+  const [products, prices] = await Promise.all([getProductsBySlugs(OFC_SERIES.flatMap((s) => (s.productSlug ? [s.productSlug] : []))), getOfcPrices()]);
   const imageBySlug = new Map(products.map((p) => [p.slug, p.imageUrl]));
-  const series: OfcCatalogSeries[] = OFC_SERIES.map((s) => ({ ...s, imageUrl: s.productSlug ? imageBySlug.get(s.productSlug) ?? null : null }));
+  const series: OfcCatalogSeries[] = withOfcPrices(OFC_SERIES, prices).map((s) => ({ ...s, imageUrl: s.productSlug ? imageBySlug.get(s.productSlug) ?? null : null }));
+  const characterCount = series.reduce((n, s) => n + s.items.length, 0);
+  const lowestPrice = Math.min(...series.map(ofcMinPrice));
 
   const jsonLd = [
     {

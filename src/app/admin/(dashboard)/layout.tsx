@@ -35,6 +35,9 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
           <Link href="/admin/products" style={{ padding: "8px 12px", borderRadius: 9, fontSize: 13.5, fontWeight: 600, color: "#2E1A10" }}>
             Produk
           </Link>
+          <Link href="/admin/ofc" style={{ padding: "8px 12px", borderRadius: 9, fontSize: 13.5, fontWeight: 600, color: "#2E1A10" }}>
+            Harga OFC
+          </Link>
           <Link href="/admin/blog" style={{ padding: "8px 12px", borderRadius: 9, fontSize: 13.5, fontWeight: 600, color: "#2E1A10" }}>
             Blog
           </Link>
