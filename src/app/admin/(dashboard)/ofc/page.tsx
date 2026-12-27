@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 
 const rp = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 
-export default async function AdminOfcPage({ searchParams }: { searchParams: Promise<{ q?: string; saved?: string }> }) {
-  const { q, saved } = await searchParams;
+export default async function AdminOfcPage({ searchParams }: { searchParams: Promise<{ q?: string; saved?: string; err?: string }> }) {
+  const { q, saved, err } = await searchParams;
   const { data, error } = await supabaseAdmin.from("ofc_prices").select("key,price,updatedAt");
   const prices = new Map((data ?? []).map((r: { key: string; price: number }) => [r.key, r.price]));
 
@@ -37,6 +37,11 @@ export default async function AdminOfcPage({ searchParams }: { searchParams: Pro
         <div style={{ ...s.card, borderColor: "#C9490F", background: "#FFE7D6", marginBottom: 18, boxShadow: "none" }}>
           <strong>Tabel harga OFC belum siap.</strong> Jalankan isi file <code>supabase/ofc_prices.sql</code> di Supabase SQL Editor, lalu muat ulang
           halaman ini. Sampai itu, situs memakai harga dari sheet. ({error.message})
+        </div>
+      )}
+      {err && (
+        <div style={{ ...s.card, borderColor: "#C9490F", background: "#FFE7D6", marginBottom: 18, boxShadow: "none", padding: "12px 16px" }}>
+          <strong>Harga belum tersimpan.</strong> {err}
         </div>
       )}
       {savedSeries && (

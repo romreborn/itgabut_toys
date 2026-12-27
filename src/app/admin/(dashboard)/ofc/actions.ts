@@ -13,7 +13,12 @@ import { OFC_SERIES, ofcCartKey, type OfcSeries } from "@/data/ofc";
  */
 async function requireAdmin() {
   const token = (await cookies()).get(ADMIN_SESSION_COOKIE)?.value;
-  if (!token || !(await verifyAdminSession(token))) throw new Error("Sesi admin tidak valid. Login ulang.");
+  if (!token || !(await verifyAdminSession(token))) redirect("/admin/login");
+}
+
+/** Show the problem on /admin/ofc instead of crashing into the error page. */
+function fail(seriesId: string, message: string): never {
+  redirect(`/admin/ofc?err=${encodeURIComponent(`${seriesById(seriesId).name}: ${message}`)}`);
 }
 
 function seriesById(id: string): OfcSeries {
@@ -40,27 +45,31 @@ function refresh(series: OfcSeries) {
 export async function saveOfcPricesAction(formData: FormData) {
   await requireAdmin();
   const series = seriesById(String(formData.get("seriesId") || ""));
-  const all = parsePrice(formData.get("all"), "semua karakter");
   const now = new Date().toISOString();
 
   const upserts: { key: string; price: number; updatedAt: string }[] = [];
   const deletes: string[] = [];
-  for (const item of series.items) {
-    const key = ofcCartKey(series, item);
-    const price = all ?? parsePrice(formData.get(key), item.name);
-    if (price === null) continue;
-    // The sheet price needs no row; deleting keeps the table to real overrides only.
-    if (price === item.price) deletes.push(key);
-    else upserts.push({ key, price, updatedAt: now });
+  try {
+    const all = parsePrice(formData.get("all"), "semua karakter");
+    for (const item of series.items) {
+      const key = ofcCartKey(series, item);
+      const price = all ?? parsePrice(formData.get(key), item.name);
+      if (price === null) continue;
+      // The sheet price needs no row; deleting keeps the table to real overrides only.
+      if (price === item.price) deletes.push(key);
+      else upserts.push({ key, price, updatedAt: now });
+    }
+  } catch (e) {
+    fail(series.id, (e as Error).message);
   }
 
   if (upserts.length) {
     const { error } = await supabaseAdmin.from("ofc_prices").upsert(upserts, { onConflict: "key" });
-    if (error) throw new Error(`Gagal menyimpan harga: ${error.message}`);
+    if (error) fail(series.id, `Gagal menyimpan harga: ${error.message}`);
   }
   if (deletes.length) {
     const { error } = await supabaseAdmin.from("ofc_prices").delete().in("key", deletes);
-    if (error) throw new Error(`Gagal menyimpan harga: ${error.message}`);
+    if (error) fail(series.id, `Gagal menyimpan harga: ${error.message}`);
   }
 
   refresh(series);
@@ -74,7 +83,7 @@ export async function resetOfcPricesAction(seriesId: string) {
     .from("ofc_prices")
     .delete()
     .in("key", series.items.map((i) => ofcCartKey(series, i)));
-  if (error) throw new Error(`Gagal mengembalikan harga: ${error.message}`);
+  if (error) fail(series.id, `Gagal mengembalikan harga: ${error.message}`);
   refresh(series);
   redirect(`/admin/ofc?saved=${series.id}#${series.id}`);
 }
