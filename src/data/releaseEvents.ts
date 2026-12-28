@@ -479,6 +479,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-dc-legend-edition-02-absolute-batman",
   },
   {
+    id: "megaman-cc04-zero",
+    date: "2026-12-28",
+    title: "Mega Man Champion Class 04 Zero (Mega Man X)",
+    kind: "rilis",
+    confirmed: true,
+    note: "Zero versi Mega Man X setinggi 16,8 cm dengan Z-Saber, Z-Buster, 3 wajah, dan 7 tangan ganti.",
+    productSlugs: ["mega-man-champion-class-04-zero-mega-man-x"],
+    postSlug: "bocoran-blokees-mega-man-champion-class-wave-2-x-zero",
+  },
+  {
     id: "avengers-doomsday-film",
     date: "2026-12-16",
     title: "Avengers: Doomsday tayang di bioskop Indonesia",
