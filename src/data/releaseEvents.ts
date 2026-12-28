@@ -499,6 +499,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "blokees-wheels-land-c02-lineup-neon-switch-secret",
   },
   {
+    id: "pokemon-classic-version-01",
+    date: "2026-12-28",
+    title: "Pokemon Classic Version 01 First Partners",
+    kind: "rilis",
+    confirmed: true,
+    note: "Blind box 9 starter Pokemon dari 9 generasi plus secret Charmander clear 1/36. Harga resmi China 39,9 RMB.",
+    productSlugs: ["pokemon-classic-version-01-first-partners"],
+    postSlug: "blokees-pokemon-classic-version-01-first-partners-starter",
+  },
+  {
     id: "avengers-doomsday-film",
     date: "2026-12-16",
     title: "Avengers: Doomsday tayang di bioskop Indonesia",
