@@ -481,11 +481,11 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
   {
     id: "megaman-cc04-zero",
     date: "2026-12-28",
-    title: "Mega Man Champion Class 04 Zero (Mega Man X)",
+    title: "Mega Man Champion Class 03 X dan 04 Zero",
     kind: "rilis",
     confirmed: true,
-    note: "Zero versi Mega Man X setinggi 16,8 cm dengan Z-Saber, Z-Buster, 3 wajah, dan 7 tangan ganti.",
-    productSlugs: ["mega-man-champion-class-04-zero-mega-man-x"],
+    note: "Dua model kit size L dari seri Mega Man X: X (16 cm, 129 RMB) dengan X-Buster dan Z-Saber, Zero (16,8 cm) dengan Z-Saber dan Z-Buster.",
+    productSlugs: ["mega-man-champion-class-03-mega-man-x", "mega-man-champion-class-04-zero-mega-man-x"],
     postSlug: "bocoran-blokees-mega-man-champion-class-wave-2-x-zero",
   },
   {
