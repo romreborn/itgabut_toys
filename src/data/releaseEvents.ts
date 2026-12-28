@@ -489,6 +489,16 @@ export const RELEASE_EVENTS: ReleaseEvent[] = [
     postSlug: "bocoran-blokees-mega-man-champion-class-wave-2-x-zero",
   },
   {
+    id: "wheels-land-c02",
+    date: "2026-12-28",
+    title: "Blokees Wheels Land C02",
+    kind: "rilis",
+    confirmed: true,
+    note: "Blind box 6 mobil modifikasi 1:64 plus secret Neon Switch biru ungu metalik 1/36. Harga resmi China 19,9 RMB.",
+    productSlugs: ["blokees-wheels-land-c02"],
+    postSlug: "blokees-wheels-land-c02-lineup-neon-switch-secret",
+  },
+  {
     id: "avengers-doomsday-film",
     date: "2026-12-16",
     title: "Avengers: Doomsday tayang di bioskop Indonesia",
