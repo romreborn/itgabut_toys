@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | ITGabut Toys",
   },
   description:
-    "Jual Blokees online dan di Citra Raya, Tangerang: Transformers, Marvel, Ultraman, Star Wars. Diskon 10%, COD Alam Sutera & Gading Serpong, kirim se-Indonesia.",
+    "Toko Blokees terdekat di Citra Raya, Tangerang: Transformers, Marvel, Ultraman, Star Wars. Diskon 10%, COD Alam Sutera & Gading Serpong, kirim se-Indonesia.",
   keywords: [
     "Blokees",
     "jual Blokees",

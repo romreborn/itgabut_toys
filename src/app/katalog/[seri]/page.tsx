@@ -51,7 +51,8 @@ export async function generateMetadata({ params }: { params: Promise<{ seri: str
   const { cat } = data;
   const f = facts(cat);
   const { title, text } = fitTitle([
-    { text: `Jual ${cat.label} di Tangerang & Online`, brand: true },
+    { text: `Harga & Jual ${cat.label} di Tangerang`, brand: true },
+    { text: `Harga & Jual ${cat.label}`, brand: true },
     { text: `Jual ${cat.label}`, brand: true },
     { text: cat.label, brand: false },
   ]);
@@ -128,7 +129,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ seri:
       </nav>
 
       <h1 className="font-display" style={{ fontSize: "clamp(28px,3.8vw,46px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.1, margin: "0 0 14px" }}>
-        Jual {cat.label}
+        Harga & Jual {cat.label}
       </h1>
       {intro && <p style={pStyle}>{intro}</p>}
       <p style={{ ...pStyle, color: "var(--ink)", fontWeight: 600 }}>

@@ -9,9 +9,9 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/constants";
 
 export const revalidate = 86400; // 1 day; content edits call /api/revalidate (ISR writes quota)
 
-const TITLE = "Jadwal Rilis Blokees 2026";
+const TITLE = "Jadwal Rilis Blokees 2026-2027";
 const DESCRIPTION =
-  "Kalender rilis Blokees 2026: tanggal rilis produk baru, pameran, dan film terkait, lengkap dengan harga dan status pre-order di ITGabut Toys.";
+  "Kalender rilis Blokees 2026 dan 2027: tanggal rilis produk baru, pameran, dan film terkait, lengkap dengan harga dan status pre-order di ITGabut Toys.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -80,9 +80,9 @@ export const T = {
     ofcOverStock: "Jumlah melebihi stok OFC ({n} pcs). Kurangi dulu sebelum lanjut.",
     detailPickup:
       "Bisa ambil di Perumahan Citra Raya, Tangerang, COD Alam Sutera dan Gading Serpong by appointment, atau dikirim ke seluruh Indonesia termasuk luar pulau, dipacking dus tebal dan bubble wrap.",
-    locTitle: "Cara ambil atau kirim barang",
+    locTitle: "Toko Blokees terdekat di Tangerang",
     locSub:
-      "Ambil di toko, COD di mall sekitar Tangerang, atau kami kirim lewat kurir ke seluruh Indonesia.",
+      "Cari toko Blokees terdekat? ITGabut Toys ada di Citra Raya, Tangerang. Ambil di toko, COD di mall Alam Sutera dan Gading Serpong, atau kami kirim lewat kurir ke seluruh Indonesia.",
     locMain: "TOKO UTAMA",
     locCitra:
       "Ambil langsung, cek kondisi box di tempat. Chat dulu sebelum datang biar barang disiapkan.",
@@ -309,8 +309,8 @@ export const T = {
     ofcOverStock: "More than the OFC stock ({n} pcs). Lower the quantity to continue.",
     detailPickup:
       "Pick up at Perumahan Citra Raya, Tangerang, COD in Alam Sutera and Gading Serpong by appointment, or shipped anywhere in Indonesia, outer islands included, in a thick box with bubble wrap.",
-    locTitle: "How to pick up or get it shipped",
-    locSub: "Pick up at our store, COD at malls around Tangerang, or we ship by courier anywhere in Indonesia.",
+    locTitle: "Nearest Blokees store in Tangerang",
+    locSub: "Looking for a Blokees store near you? ITGabut Toys is in Citra Raya, Tangerang. Pick up at the store, COD at malls in Alam Sutera and Gading Serpong, or we ship by courier anywhere in Indonesia.",
     locMain: "MAIN STORE",
     locCitra: "Pick up and inspect the box on the spot. Message us first so the item is ready.",
     locCodTitle: "COD Tangerang",
