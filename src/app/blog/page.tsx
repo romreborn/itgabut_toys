@@ -5,7 +5,7 @@ import BlogSearch, { type SearchablePost } from "@/components/BlogSearch";
 
 const TITLE = "Blog Blokees: Rilis, Bocoran & Panduan";
 const DESCRIPTION =
-  "Info rilis dan bocoran lineup Blokees terbaru, dari Transformers, Saint Seiya, Ultraman sampai Star Wars, plus panduan belanja dari ITGabut Toys Tangerang.";
+  "Berita dan bocoran Blokees terbaru: Avengers Doomsday, Mega Man, Ultraman, Wheels, Transformers. Lengkap dengan lineup, harga, jadwal rilis, dan panduan belanja.";
 
 export const metadata: Metadata = {
   title: TITLE,
